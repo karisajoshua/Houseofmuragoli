@@ -1,0 +1,3 @@
+import { describe,it,expect } from "vitest";
+import {teeTotal,whatsappOrder,HOUSES} from "../lib/heritage";
+describe("heritage orders",()=>{it("applies the discount from three tees",()=>{expect(teeTotal(2).total).toBe(3000);expect(teeTotal(3).total).toBe(4275);});it("rejects invalid quantities",()=>{expect(()=>teeTotal(0)).toThrow();expect(()=>teeTotal(1.5)).toThrow();});it("prefills the official WhatsApp contact",()=>{const url=new URL(whatsappOrder({house:HOUSES[0],subclan:"Test",town:"Vihiga",colour:"Black",size:"M",quantity:3}));expect(url.pathname).toBe("/254708104701");expect(url.searchParams.get("text")).toContain("4275");});});

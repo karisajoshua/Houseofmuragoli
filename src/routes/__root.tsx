@@ -12,6 +12,7 @@ import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
+import HeritageWhatsApp from "@/components/HeritageWhatsApp";
 import CartDrawer from "@/components/CartDrawer";
 import StoreFooter from "@/components/StoreFooter";
 import Header from "@/components/Header";
@@ -88,11 +89,11 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "mobile-web-app-capable", content: "yes" },
       { name: "apple-mobile-web-app-capable", content: "yes" },
       { name: "apple-mobile-web-app-status-bar-style", content: "default" },
-      { name: "apple-mobile-web-app-title", content: "House of Mulagoli" },
-      { title: "House of Mulagoli | Wear Your Roots" },
+      { name: "apple-mobile-web-app-title", content: "House of Mulogoli" },
+      { title: "House of Mulogoli | Wear Your Roots" },
       { name: "description", content: "African heritage apparel inspired by Maragoli." },
       { property: "og:type", content: "website" },
-      { property: "og:site_name", content: "House of Mulagoli" },
+      { property: "og:site_name", content: "House of Mulogoli" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [
@@ -140,6 +141,7 @@ function RootComponent() {
           <CartDrawer />
           <MobileTabBar />
           <Toaster />
+          <HeritageWhatsApp />
         </div>
       </CartProvider>
     </QueryClientProvider>
