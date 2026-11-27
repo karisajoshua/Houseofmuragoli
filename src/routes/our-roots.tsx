@@ -1,0 +1,4 @@
+import { createFileRoute } from "@tanstack/react-router";
+import { HOUSES, WHATSAPP } from "../lib/heritage";
+export const Route = createFileRoute("/our-roots")({component: Roots});
+function Roots(){return <main className="mx-auto max-w-6xl px-5 py-16"><h1 className="font-serif text-5xl text-[#304737]">Our Roots</h1><p className="my-6">We are Maragoli. Our roots run back to Mulogoli and the four houses that came from him.</p><div className="grid gap-5 sm:grid-cols-2">{HOUSES.map(h=><article key={h} className="border border-[#b69755] bg-[#f5f0e6] p-8"><h2 className="font-serif text-3xl">{h}</h2><p className="mt-4">Family tree and clan story coming soon.</p><a className="mt-4 inline-block underline" href={"/custom-orders?house="+encodeURIComponent(h)}>Order your house tee</a></article>)}</div><p className="mt-8">Spellings vary from family to family. If you see a correction, <a className="underline" href={"https://wa.me/"+WHATSAPP}>tell us.</a></p></main>}
