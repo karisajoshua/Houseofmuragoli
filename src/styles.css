@@ -1,0 +1,365 @@
+@import url("https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;500;600;700;800;900&display=swap");
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Design system definition.
+ *
+ * The @theme inline block maps CSS custom properties to Tailwind utility
+ * classes (e.g. --color-primary -> bg-primary, text-primary).
+ *
+ * The :root and .dark blocks define the actual color values using oklch.
+ * All colors MUST use oklch format.
+ *
+ * To add a new semantic color:
+ * 1. Add the variable to :root (light value) and .dark (dark value)
+ * 2. Register it in @theme inline as --color-<name>: var(--<name>)
+ */
+
+@theme inline {
+  --font-sans: "Nunito Sans", Arial, sans-serif;
+  --font-serif: "Nunito Sans", Arial, sans-serif;
+  --color-brand-rose: var(--brand-rose);
+  --color-brand-forest: var(--brand-forest);
+  --color-brand-cream: var(--brand-cream);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+:root {
+  --radius: 0.625rem;
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.24 0.09 265);
+  --brand-rose: oklch(0.58 0.24 5);
+  --brand-gold: oklch(0.84 0.16 85);
+  --brand-forest: oklch(0.27 0.11 265);
+  --brand-cream: oklch(0.985 0.01 290);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.129 0.042 264.695);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.129 0.042 264.695);
+  --primary: oklch(0.58 0.24 5);
+  --primary-foreground: oklch(0.99 0 0);
+  --secondary: oklch(0.96 0.035 235);
+  --secondary-foreground: oklch(0.208 0.042 265.755);
+  --muted: oklch(0.968 0.007 247.896);
+  --muted-foreground: oklch(0.554 0.046 257.417);
+  --accent: oklch(0.95 0.045 325);
+  --accent-foreground: oklch(0.208 0.042 265.755);
+  --destructive: oklch(0.577 0.245 27.325);
+  --destructive-foreground: oklch(0.984 0.003 247.858);
+  --border: oklch(0.929 0.013 255.508);
+  --input: oklch(0.929 0.013 255.508);
+  --ring: oklch(0.704 0.04 256.788);
+  --chart-1: oklch(0.646 0.222 41.116);
+  --chart-2: oklch(0.6 0.118 184.704);
+  --chart-3: oklch(0.398 0.07 227.392);
+  --chart-4: oklch(0.828 0.189 84.429);
+  --chart-5: oklch(0.769 0.188 70.08);
+  --sidebar: oklch(0.984 0.003 247.858);
+  --sidebar-foreground: oklch(0.129 0.042 264.695);
+  --sidebar-primary: oklch(0.208 0.042 265.755);
+  --sidebar-primary-foreground: oklch(0.984 0.003 247.858);
+  --sidebar-accent: oklch(0.968 0.007 247.896);
+  --sidebar-accent-foreground: oklch(0.208 0.042 265.755);
+  --sidebar-border: oklch(0.929 0.013 255.508);
+  --sidebar-ring: oklch(0.704 0.04 256.788);
+}
+
+.dark {
+  --background: oklch(0.129 0.042 264.695);
+  --foreground: oklch(0.984 0.003 247.858);
+  --card: oklch(0.208 0.042 265.755);
+  --card-foreground: oklch(0.984 0.003 247.858);
+  --popover: oklch(0.208 0.042 265.755);
+  --popover-foreground: oklch(0.984 0.003 247.858);
+  --primary: oklch(0.929 0.013 255.508);
+  --primary-foreground: oklch(0.208 0.042 265.755);
+  --secondary: oklch(0.279 0.041 260.031);
+  --secondary-foreground: oklch(0.984 0.003 247.858);
+  --muted: oklch(0.279 0.041 260.031);
+  --muted-foreground: oklch(0.704 0.04 256.788);
+  --accent: oklch(0.279 0.041 260.031);
+  --accent-foreground: oklch(0.984 0.003 247.858);
+  --destructive: oklch(0.704 0.191 22.216);
+  --destructive-foreground: oklch(0.984 0.003 247.858);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.551 0.027 264.364);
+  --chart-1: oklch(0.488 0.243 264.376);
+  --chart-2: oklch(0.696 0.17 162.48);
+  --chart-3: oklch(0.769 0.188 70.08);
+  --chart-4: oklch(0.627 0.265 303.9);
+  --chart-5: oklch(0.645 0.246 16.439);
+  --sidebar: oklch(0.208 0.042 265.755);
+  --sidebar-foreground: oklch(0.984 0.003 247.858);
+  --sidebar-primary: oklch(0.488 0.243 264.376);
+  --sidebar-primary-foreground: oklch(0.984 0.003 247.858);
+  --sidebar-accent: oklch(0.279 0.041 260.031);
+  --sidebar-accent-foreground: oklch(0.984 0.003 247.858);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: oklch(0.551 0.027 264.364);
+}
+
+/* Admin dashboard brand theme: warm cream canvas, forest sidebar, rose accents */
+.admin-theme {
+  /* Professional Leo's Shop back office: navy, white, slate, restrained pink */
+  --background: oklch(0.982 0.003 260);
+  --foreground: oklch(0.25 0.045 265);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.25 0.045 265);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.25 0.045 265);
+  --primary: oklch(0.58 0.22 5);
+  --primary-foreground: oklch(1 0 0);
+  --secondary: oklch(0.955 0.006 260);
+  --secondary-foreground: oklch(0.27 0.06 265);
+  --muted: oklch(0.955 0.006 260);
+  --muted-foreground: oklch(0.48 0.025 260);
+  --accent: oklch(0.96 0.014 5);
+  --accent-foreground: oklch(0.3 0.07 265);
+  --border: oklch(0.91 0.008 260);
+  --input: oklch(0.91 0.008 260);
+  --ring: oklch(0.58 0.22 5);
+  --sidebar: oklch(0.235 0.075 265);
+  --sidebar-foreground: oklch(0.95 0.008 260);
+  --sidebar-primary: oklch(0.58 0.22 5);
+  --sidebar-primary-foreground: oklch(1 0 0);
+  --sidebar-accent: oklch(0.32 0.075 265);
+  --sidebar-accent-foreground: oklch(1 0 0);
+  --sidebar-border: oklch(1 0 0 / 12%);
+  --sidebar-ring: oklch(0.68 0.15 5);
+  --brand-forest: oklch(0.25 0.065 265);
+  --brand-rose: oklch(0.58 0.22 5);
+}
+.admin-theme {font-family:"Nunito Sans",Arial,sans-serif}
+.admin-theme [data-sidebar="sidebar"]{border-color:var(--sidebar-border)}
+.admin-theme [data-sidebar="menu-button"][data-active="true"]{background:var(--sidebar-accent);color:var(--sidebar-accent-foreground);font-weight:750;box-shadow:inset 3px 0 0 var(--sidebar-primary)}
+.admin-theme main>h1{color:var(--foreground);font-family:"Nunito Sans",Arial,sans-serif;font-weight:800;letter-spacing:-.035em}
+.admin-theme main article.rounded-lg{background:var(--card);border-color:var(--border);border-radius:12px;box-shadow:0 2px 10px #15224a08}
+.admin-theme main section.border-t{border-color:var(--border)}
+.admin-theme input:not([type="checkbox"]),.admin-theme select,.admin-theme textarea{background-color:var(--card);color:var(--foreground)}
+.admin-theme :focus-visible{outline:2px solid var(--ring);outline-offset:2px}
+
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+  }
+}
+
+@layer base{a{text-decoration:none;color:inherit}button{cursor:pointer}body{font-family:var(--font-sans)}}
+
+:root{font-family:Arial,Helvetica,sans-serif;color:var(--foreground);background:var(--background)}*{box-sizing:border-box}body{margin:0}button{cursor:pointer}.leo-header{background:var(--background);position:relative;z-index:5}.leo-header-inner{max-width:1440px;margin:auto;min-height:88px;padding:12px 5.8%;display:flex;align-items:center;justify-content:space-between;gap:25px}.leo-brand{display:flex;flex-direction:column;position:relative;line-height:1;min-width:115px}.leo-crown{color:var(--brand-gold);font-size:19px;line-height:10px;margin-left:21px}.leo-wordmark{font:48px/43px Georgia,serif;letter-spacing:-3px}.leo-brand-sub{font-size:9px;font-weight:800;letter-spacing:2.5px;margin-left:4px}.leo-nav{display:flex;align-items:center;gap:25px;font-size:12px;color:#3d3d3d}.leo-nav a:first-child{color:var(--brand-rose);border-bottom:2px solid var(--brand-rose);padding-bottom:12px;margin-bottom:-12px}.leo-search{background:#f7f7f7;border:1px solid #eee;border-radius:30px;display:flex;align-items:center;padding:4px 12px;min-width:230px}.leo-search input{background:transparent;border:0;outline:0;width:100%;font-size:11px;padding:9px}.leo-search button{font-size:25px;line-height:20px}.leo-actions{display:flex;align-items:center;gap:20px;font-size:28px;white-space:nowrap}.leo-actions a{position:relative}.leo-cart-count{position:absolute;right:-8px;top:-5px;background:var(--brand-rose);color:var(--primary-foreground);border-radius:50%;font:10px Arial;padding:4px 6px}.leo-home{background:var(--background)}.leo-hero{height:565px;position:relative;background:#f7eae0 url('https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?w=1600&q=90') center 40%/cover no-repeat}.leo-hero-overlay{position:absolute;inset:0;background:linear-gradient(90deg,rgba(255,252,249,.98) 0%,rgba(255,252,249,.88) 35%,rgba(255,252,249,.04) 70%)}.leo-hero-content{position:relative;max-width:1440px;margin:auto;padding:77px 6% 25px}.leo-eyebrow{font-size:12px;letter-spacing:4px;font-weight:600;margin:0 0 20px}.leo-hero h1{font:normal 70px/0.99 Georgia,serif;letter-spacing:-2px;color:var(--brand-forest);margin:0 0 24px;max-width:700px}.leo-hero h1 em{font-style:normal;color:var(--brand-rose)}.leo-hero-description{font-size:17px;line-height:1.5;color:#474747;max-width:420px;margin-bottom:24px}.leo-primary-button{display:inline-flex;align-items:center;gap:18px;border-radius:30px;background:var(--brand-rose);color:var(--primary-foreground);padding:15px 30px;font-size:13px;font-weight:600}.leo-hero-perks{display:flex;gap:28px;border-top:1px solid #e9e3df;max-width:480px;margin-top:34px;padding-top:20px}.leo-hero-perks>div,.leo-benefits>div{display:flex;align-items:center;gap:10px}.leo-hero-perks span,.leo-benefits span{font-size:26px}.leo-hero-perks p,.leo-benefits p{display:flex;flex-direction:column;margin:0;gap:4px}.leo-hero-perks strong,.leo-benefits strong{font-size:11px}.leo-hero-perks small,.leo-benefits small{font-size:10px;color:#666}.leo-categories{max-width:1380px;margin:0 auto;padding:28px 35px 40px;display:grid;grid-template-columns:repeat(6,1fr);gap:20px}.leo-category{display:flex;align-items:center;flex-direction:column;text-align:center;gap:7px}.leo-category-image{display:flex;align-items:center;justify-content:center;width:136px;height:136px;border-radius:50%;overflow:hidden;background:#f8e6e6}.leo-category-image img{width:100%;height:100%;object-fit:cover}.leo-category-image.leo-sale{font:80px Georgia,serif;color:var(--primary-foreground);background:linear-gradient(135deg,#f9e6e9,var(--brand-rose))}.leo-category strong{font-size:13px}.leo-category small{font-size:11px;color:#666}.leo-collections{max-width:1440px;margin:0 auto;padding:0 6px;display:grid;grid-template-columns:1fr 1fr;gap:16px}.leo-collection{height:280px;border-radius:7px;overflow:hidden;display:flex;align-items:center;padding:38px 65px;background-size:cover;background-position:center}.leo-girls{background-color:#edb9c0;background-image:linear-gradient(90deg,rgba(244,192,200,.98),rgba(244,192,200,.68) 48%,transparent),url('https://images.unsplash.com/photo-1503919005314-30d93d07d823?w=1000&q=85')}.leo-boys{background-color:#778274;background-image:linear-gradient(90deg,rgba(91,105,91,.94),rgba(91,105,91,.6) 45%,transparent),url('https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?w=1000&q=85');color:var(--primary-foreground)}.leo-collection h2{font:normal 44px/.98 Georgia,serif;margin:0 0 15px}.leo-collection p{font-size:14px;line-height:1.4;margin:0 0 18px}.leo-collection span,.leo-adventure>a{display:inline-block;background:var(--background);color:#171717;border-radius:30px;padding:12px 23px;font-size:12px;font-weight:700}.leo-featured{max-width:1340px;margin:auto;padding:36px 24px 44px}.leo-section-heading{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}.leo-section-heading h2{font-size:24px;margin:0}.leo-section-heading a{font-size:12px;color:var(--brand-rose)}.leo-products{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:23px}.leo-product-photo{height:220px;position:relative;border-radius:7px;overflow:hidden;background:#f5f4f2}.leo-heart{position:absolute;right:12px;top:10px;font-size:25px}.leo-product h3{font-size:13px;margin:10px 0 5px;font-weight:500}.leo-product>strong{font-size:13px}.leo-product-colors{display:block;color:#d9bcb3;letter-spacing:6px;margin-top:10px;font-size:16px}.leo-empty-products{text-align:center;padding:50px 20px;background:#faf7f5;border-radius:12px}.leo-empty-products h3{font:28px Georgia,serif}.leo-empty-products a{color:var(--brand-rose);text-decoration:underline}.leo-adventure{min-height:225px;padding:42px 6%;display:flex;align-items:center;justify-content:space-between;gap:20px;background:#e9d7bc url('https://images.unsplash.com/photo-1471286174890-9c112ffca5b4?w=1600&q=85') center/cover no-repeat;position:relative}.leo-adventure:before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(249,233,207,.9),rgba(249,233,207,.2))}.leo-adventure>*{position:relative}.leo-adventure h2{font:normal 42px/.98 Georgia,serif;margin:0 0 13px;color:var(--brand-forest)}.leo-adventure p{font-size:15px;margin:0}.leo-benefits{max-width:1350px;margin:auto;padding:30px 5%;display:grid;grid-template-columns:repeat(4,1fr);gap:25px}
+@media(max-width:1100px){.leo-header-inner{gap:12px;padding:15px 3%}.leo-nav{gap:12px}.leo-search{min-width:160px}.leo-category-image{width:100px;height:100px}.leo-hero h1{font-size:60px}.leo-collection{padding:30px}.leo-product-photo{height:175px}}
+@media(max-width:760px){.leo-header-inner{flex-wrap:wrap;min-height:80px}.leo-brand{min-width:90px}.leo-wordmark{font-size:38px;line-height:35px}.leo-brand-sub{font-size:7px}.leo-nav{order:3;overflow:auto;width:100%;gap:18px;white-space:nowrap;padding:10px 0}.leo-search{flex:1;min-width:120px}.leo-actions{gap:12px;font-size:22px}.leo-hero{height:auto;min-height:620px;background-position:58% bottom}.leo-hero-overlay{background:linear-gradient(180deg,rgba(255,251,247,.97),rgba(255,251,247,.87) 49%,rgba(255,251,247,.05))}.leo-hero-content{padding:50px 6% 24px}.leo-hero h1{font-size:50px}.leo-hero-description{font-size:15px;max-width:330px}.leo-hero-perks{margin-top:220px;gap:12px;background:rgba(255,255,255,.8);padding:12px}.leo-hero-perks span{font-size:18px}.leo-hero-perks strong{font-size:9px}.leo-hero-perks small{font-size:8px}.leo-categories{grid-template-columns:repeat(3,1fr);gap:20px 10px;padding:25px 12px}.leo-category-image{width:95px;height:95px}.leo-collections{grid-template-columns:1fr;padding:0 10px}.leo-collection{height:240px;padding:26px}.leo-collection h2{font-size:36px}.leo-products{grid-template-columns:repeat(2,1fr);gap:14px}.leo-product-photo{height:auto;aspect-ratio:1}.leo-adventure{align-items:flex-start;flex-direction:column}.leo-adventure h2{font-size:36px}.leo-benefits{grid-template-columns:repeat(2,1fr);gap:20px}.leo-section-heading h2{font-size:21px}}
+
+@media(max-width:760px){
+.leo-hero{min-height:0;padding-bottom:180px;background-position:60% bottom}
+.leo-hero h1{font-size:42px}
+.leo-hero-perks{margin-top:28px;flex-wrap:wrap;border-radius:10px}
+.leo-hero-perks>div{flex:1 1 30%;min-width:0}
+.leo-nav{scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent)}
+.leo-nav::-webkit-scrollbar{display:none}
+.leo-nav a:first-child{padding-bottom:6px;margin-bottom:0}
+.leo-collection h2{font-size:32px}
+.leo-adventure h2{font-size:32px}
+.leo-benefits>div{min-width:0}
+}
+@media(max-width:400px){.leo-header-inner{padding:10px 4%}.leo-actions{gap:10px;font-size:20px}.leo-search{min-width:0}.leo-hero h1{font-size:38px}}
+
+/* Responsive mobile navigation */
+.leo-mobile-menu-toggle,.leo-mobile-nav{display:none}
+@media(max-width:760px){
+  .leo-header-inner{flex-wrap:wrap;gap:10px}
+  .leo-header .leo-nav{display:none}
+  .leo-mobile-menu-toggle{display:flex;align-items:center;justify-content:center;order:2;flex:0 0 40px;width:40px;height:40px;border:1px solid #e7e0db;border-radius:12px;background:transparent;color:var(--foreground);font-size:23px;line-height:1}
+  .leo-header .leo-actions{order:1;margin-left:auto}
+  .leo-header .leo-search{order:3;flex:1 0 100%;width:100%;margin-top:4px}
+  .leo-mobile-nav.is-open{display:flex;flex-direction:column;gap:0;padding:8px 5% 18px;border-top:1px solid #eee;background:var(--background);box-shadow:0 14px 20px rgba(0,0,0,.07)}
+  .leo-mobile-nav a{display:block;padding:13px 8px;border-bottom:1px solid #eee;font-size:15px;font-weight:600}
+  .leo-mobile-nav a:last-child{border-bottom:0}
+  .leo-mobile-nav a:focus-visible,.leo-mobile-menu-toggle:focus-visible{outline:2px solid var(--brand-rose);outline-offset:2px}
+}
+
+/* App-like mobile experience */
+.leo-tabbar{display:none}
+@media(max-width:760px){
+  html{-webkit-tap-highlight-color:transparent}
+  body{overscroll-behavior-y:none}
+  .leo-header{position:sticky;top:0;z-index:40;padding-top:env(safe-area-inset-top);background:color-mix(in oklch,var(--background) 92%,transparent);backdrop-filter:saturate(1.6) blur(14px);-webkit-backdrop-filter:saturate(1.6) blur(14px);border-bottom:1px solid var(--border)}
+  .leo-header-inner{min-height:0;padding:8px 4%}
+  .leo-header .leo-actions a[aria-label="Account"],.leo-header .leo-actions a[aria-label^="Shopping bag"]{display:none}
+  .leo-mobile-nav.is-open{max-height:calc(100dvh - 140px);overflow:auto}
+  .leo-root{padding-bottom:calc(68px + env(safe-area-inset-bottom))}
+  .leo-footer{margin-top:32px;padding:20px}
+  .leo-tabbar{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:50;padding:6px 4px calc(6px + env(safe-area-inset-bottom));background:color-mix(in oklch,var(--background) 94%,transparent);backdrop-filter:saturate(1.6) blur(14px);-webkit-backdrop-filter:saturate(1.6) blur(14px);border-top:1px solid var(--border);box-shadow:0 -6px 20px rgba(0,0,0,.05)}
+  .leo-tab{display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px 0;color:var(--muted-foreground);font-size:10px;font-weight:600;transition:transform .12s}
+  .leo-tab:active{transform:scale(.92)}
+  .leo-tab-icon{position:relative;display:grid;place-items:center;width:44px;height:28px;border-radius:14px;font-size:20px;line-height:1}
+  .leo-tab.is-active{color:var(--brand-rose)}
+  .leo-tab.is-active .leo-tab-icon{background:color-mix(in oklch,var(--brand-rose) 14%,transparent)}
+  .leo-tab-badge{position:absolute;top:-3px;right:4px;min-width:16px;height:16px;padding:0 4px;border-radius:8px;background:var(--brand-rose);color:var(--primary-foreground);font-size:9px;line-height:16px;text-align:center}
+  button,a,input,select{touch-action:manipulation}
+  input,select,textarea{font-size:16px}
+  .leo-products{scroll-snap-type:x proximity}
+}
+
+/* Five-category navigation: desktop dropdowns and drill-down mobile drawer */
+.leo-desktop-group{position:relative;padding:16px 0}
+.leo-desktop-group>a{white-space:nowrap}
+.leo-desktop-dropdown{display:none;position:absolute;top:100%;left:0;min-width:290px;max-height:75vh;overflow:auto;background:var(--background);box-shadow:0 16px 40px #18244b24;border:1px solid var(--border);border-radius:12px;padding:20px;z-index:30;grid-template-columns:repeat(2,minmax(130px,1fr));gap:20px}
+.leo-desktop-group:hover .leo-desktop-dropdown,.leo-desktop-group:focus-within .leo-desktop-dropdown{display:grid}
+.leo-desktop-subgroup{display:flex;flex-direction:column;gap:10px;font-size:13px}
+.leo-desktop-subgroup strong{font-weight:700;color:var(--brand-forest)}
+.leo-desktop-subgroup a:hover{color:var(--brand-rose);text-decoration:underline}
+.leo-menu-backdrop{display:none}
+@media(max-width:760px){
+.leo-menu-backdrop{display:block;position:fixed;inset:0;background:#17204670;z-index:70;border:0}
+.leo-menu-drawer{position:fixed!important;z-index:71;top:0;left:0;bottom:0;width:min(88vw,390px);max-height:none!important;overflow-y:auto!important;background:var(--background);box-shadow:12px 0 40px #101c3540;padding:84px 20px 28px;display:flex!important;flex-direction:column;gap:0!important;transform:translateX(-105%);transition:transform .2s ease;visibility:hidden}
+.leo-menu-drawer.is-open{transform:translateX(0);visibility:visible}
+.leo-menu-row{display:flex!important;align-items:center;justify-content:space-between;text-align:left;width:100%;padding:20px 12px!important;background:transparent;border:0;border-bottom:1px solid var(--border);color:var(--brand-forest);font-size:14px;font-weight:600;letter-spacing:.075em;text-decoration:none}
+.leo-menu-row span:last-child{font-size:24px;font-weight:400;line-height:1}
+.leo-menu-back{display:block;text-align:left;padding:12px;color:var(--muted-foreground);font-size:15px;border:0;background:transparent}
+.leo-mobile-menu-toggle{position:relative;z-index:72}
+}
+
+/* Approved Leo's Shop bright pastel storefront */
+.leo-home{background:#fffdfd;color:#111e51}
+.leo-header{border-bottom:1px solid #f4dfea}
+.leo-wordmark{color:#101c51}
+.leo-hero{background-color:#f7e7fa}
+.leo-hero-overlay{background:linear-gradient(90deg,rgba(255,248,253,.97),rgba(255,248,253,.87) 36%,rgba(255,248,253,.08) 78%)}
+.leo-hero h1{color:#111b52}
+.leo-hero h1 em{color:#f20b70}
+.leo-primary-button{background:#f20b70;color:white;box-shadow:0 10px 24px #f20b7030}
+.leo-home .leo-categories{max-width:1380px;padding:38px 30px 45px}
+.leo-home .leo-category-image{background:#ffe0ed;border:5px solid #fff;box-shadow:0 8px 26px #1d24521a}
+.leo-home .leo-category:nth-child(2) .leo-category-image{background:#e8d8ff}
+.leo-home .leo-category:nth-child(3) .leo-category-image{background:#d6f0ff}
+.leo-home .leo-category:nth-child(4) .leo-category-image{background:#fff0b6}
+.leo-home .leo-category:nth-child(5) .leo-category-image{background:#e3f7e9}
+.leo-home .leo-category strong{font-weight:750;color:#101c51}
+.leo-home .leo-collections{padding:0 24px;gap:20px}
+.leo-home .leo-collection{border-radius:24px;min-height:300px}
+.leo-home .leo-girls{background-color:#ffe0ef;background-image:linear-gradient(90deg,#ffe0effa,#ffe0efc9 50%,transparent),url('https://images.unsplash.com/photo-1503919005314-30d93d07d823?w=1000&q=85');color:#101c51}
+.leo-home .leo-boys{background-color:#d5efff;background-image:linear-gradient(90deg,#d5effffa,#d5efffc9 50%,transparent),url('https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?w=1000&q=85');color:#101c51}
+.leo-home .leo-collection h2{font-weight:700}
+.leo-home .leo-collection span{background:#f20b70;color:white}
+.leo-home .leo-featured{padding-top:55px}
+.leo-home .leo-section-heading h2{color:#101c51;font-weight:800}
+.leo-home .leo-adventure{border-radius:24px;margin:20px 24px;background-color:#fff0b6}
+.leo-home .leo-adventure:before{background:linear-gradient(90deg,#fff0b6f2,#fff0b630)}
+.leo-home .leo-benefits{background:#f9f2ff;border-radius:20px;margin:28px auto}
+.leo-shop-age{max-width:1350px;margin:0 auto;padding:30px 25px 55px}
+.leo-shop-age h2{text-align:center;font-size:27px;font-weight:800;color:#101c51;margin-bottom:28px}
+.leo-age-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:20px}
+.leo-age-item{display:flex;align-items:center;flex-direction:column;text-align:center;gap:6px}
+.leo-age-photo{width:min(100%,165px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;overflow:hidden;background:#fce2ef;font-size:50px;border:5px solid white;box-shadow:0 5px 24px #121b4d18}
+.leo-age-item:nth-child(2) .leo-age-photo{background:#d9efff}
+.leo-age-item:nth-child(3) .leo-age-photo{background:#f6d8ed}
+.leo-age-item:nth-child(4) .leo-age-photo{background:#d9f3dc}
+.leo-age-item:nth-child(5) .leo-age-photo{background:#e6ddff}
+.leo-age-item strong{font-size:15px;color:#101c51}
+.leo-age-item small{color:#555b76;font-size:12px}
+@media(max-width:760px){.leo-age-grid{gap:10px;grid-template-columns:repeat(3,minmax(0,1fr))}.leo-age-photo{font-size:34px}.leo-home .leo-collections{padding:0 14px}.leo-home .leo-collection{border-radius:16px}.leo-home .leo-adventure{margin:14px}}
+
+.leo-home-promo-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;max-width:1400px;margin:0 auto 12px;padding:0 24px}
+.leo-home-promo-card{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;min-height:235px;padding:26px;border-radius:22px;overflow:hidden;background:#fff0b8;color:#101c51}
+.leo-promo-clothing{background:linear-gradient(115deg,#fff0b8,#ffe0d7)}
+.leo-promo-footwear{background:linear-gradient(115deg,#d6f0ff,#b9e6ff)}
+.leo-promo-arrivals{background:linear-gradient(115deg,#f2dcff,#ffd6ed)}
+.leo-promo-kicker{font-size:11px;text-transform:uppercase;letter-spacing:.12em;font-weight:700}
+.leo-home-promo-card h2{font-size:27px;font-weight:800;line-height:1.1;margin:12px 0}
+.leo-home-promo-card p{font-size:14px;max-width:220px;margin:0 0 16px}
+.leo-home-promo-card strong{font-size:13px}
+.leo-age-photo img{width:100%;height:100%;object-fit:cover}
+@media(max-width:760px){.leo-home-promo-grid{grid-template-columns:1fr;padding:0 14px}.leo-home-promo-card{min-height:165px}.leo-home-promo-card h2{font-size:24px}}
+
+/* Photo hero slideshow (admin-editable) */
+.leo-hero-photo{background-image:none;background-color:#fdf3f8;overflow:hidden}
+.leo-hero-slides{position:absolute;inset:0}
+.leo-hero-slides img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:right center;opacity:0;transition:opacity 1s ease}
+.leo-hero-slides img.is-on{opacity:1}
+.leo-hero-photo .leo-hero-overlay{background:linear-gradient(90deg,rgba(255,248,253,.92),rgba(255,248,253,.6) 38%,transparent 60%)}
+.leo-home-promo-card{position:relative}
+.leo-home-promo-card>*{position:relative}
+.leo-home-promo-card>.leo-promo-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.35}
+@media(max-width:760px){.leo-hero-slides img{object-position:75% bottom;top:auto;height:55%}.leo-hero-photo .leo-hero-overlay{background:linear-gradient(180deg,rgba(255,248,253,.97) 40%,rgba(255,248,253,0) 60%)}.leo-hero-photo .leo-hero-perks{margin-top:16px}.leo-hero-photo{padding-bottom:58vw}}
+
+/* Unified Leo's Shop typography and orderly hero composition */
+:root{--font-sans:"Nunito Sans",Arial,sans-serif;--font-serif:"Nunito Sans",Arial,sans-serif}
+.leo-home,.leo-header,.leo-home button,.leo-home input{font-family:"Nunito Sans",Arial,sans-serif}
+.leo-hero-photo{height:clamp(490px,42vw,610px);min-height:0;padding:0;display:flex;align-items:center}
+.leo-hero-photo .leo-hero-content{width:100%;padding:55px max(5%,calc((100vw - 1350px)/2)) 55px;z-index:2}
+.leo-hero-photo .leo-hero-content>h1{font-family:"Nunito Sans",Arial,sans-serif;font-size:clamp(40px,4.5vw,70px);font-weight:900;line-height:1.06;letter-spacing:-.045em;max-width:650px}
+.leo-hero-photo .leo-eyebrow{color:#e40a71;font-size:12px;font-weight:800;letter-spacing:.15em}
+.leo-hero-photo .leo-hero-description{font-size:clamp(14px,1.2vw,17px);line-height:1.65;max-width:450px}
+.leo-hero-photo .leo-hero-slides img{object-position:75% center}
+.leo-hero-photo .leo-hero-overlay{background:linear-gradient(90deg,#fff8fdfc 0%,#fff8fdf0 28%,#fff8fd8c 48%,transparent 73%)}
+.leo-hero-photo .leo-hero-perks{margin-top:28px}
+.leo-home .leo-collection h2,.leo-home .leo-adventure h2{font-family:"Nunito Sans",Arial,sans-serif;letter-spacing:-.035em}
+@media(max-width:760px){
+.leo-hero-photo{height:auto;min-height:690px;padding:0;display:flex;align-items:flex-start}
+.leo-hero-photo .leo-hero-content{padding:40px 22px 20px}
+.leo-hero-photo .leo-hero-content>h1{font-size:clamp(35px,9vw,49px);max-width:410px}
+.leo-hero-photo .leo-hero-description{max-width:360px;margin-bottom:18px}
+.leo-hero-photo .leo-hero-slides img{top:auto;bottom:0;height:46%;object-position:center 25%}
+.leo-hero-photo .leo-hero-overlay{background:linear-gradient(180deg,#fff8fdfc 0%,#fff8fdf7 42%,#fff8fd9e 56%,transparent 78%)}
+.leo-hero-photo .leo-hero-perks{display:none}
+}
+
+
+/* Visible keyboard focus and readable controls across storefront breakpoints. */
+@layer base {
+  :where(a,button,input,select,textarea,summary):focus-visible {outline:2px solid #172453;outline-offset:3px}
+  :where(button,a){-webkit-tap-highlight-color:transparent}
+}
+@media(max-width:1023px){input,select,textarea{font-size:16px!important}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}

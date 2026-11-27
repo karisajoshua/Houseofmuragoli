@@ -1,0 +1,24 @@
+import { Link, useRouterState } from "@tanstack/react-router";
+import { useCart } from "@/components/CartProvider";
+
+export default function MobileTabBar() {
+  const { count } = useCart();
+  const path = useRouterState({ select: (s) => s.location.pathname });
+  if (path.startsWith("/admin")) return null;
+  const tab = (to: string, icon: string, label: string, active: boolean, extra?: React.ReactNode) => (
+    <Link to={to} className={"leo-tab" + (active ? " is-active" : "")} aria-current={active ? "page" : undefined}>
+      <span className="leo-tab-icon" aria-hidden="true">{icon}{extra}</span>
+      <span className="leo-tab-label">{label}</span>
+    </Link>
+  );
+  return (
+    <nav className="leo-tabbar" aria-label="App navigation">
+      {tab("/", "⌂", "Home", path === "/")}
+      {tab("/shop", "▦", "Shop", path.startsWith("/shop") || path.startsWith("/product"))}
+      {tab("/search", "⌕", "Search", path.startsWith("/search"))}
+      {tab("/cart", "♧", "Bag", path.startsWith("/cart") || path.startsWith("/checkout"),
+        count > 0 ? <span className="leo-tab-badge">{count}</span> : null)}
+      {tab("/account", "♙", "Account", path.startsWith("/account"))}
+    </nav>
+  );
+}
