@@ -1,0 +1,1 @@
+export function money(cents:number,currency='KES'){return new Intl.NumberFormat('en-KE',{style:'currency',currency}).format(cents/100);}
