@@ -6,6 +6,7 @@ export function useAuth() {
   const [user, setUser] = useState<User | null>(null);
   const [ready, setReady] = useState(false);
   useEffect(() => {
+    if (!supabase) { setReady(true); return; }
     const { data } = supabase.auth.onAuthStateChange((_e, s) => {
       setUser(s?.user ?? null);
       setReady(true);
@@ -25,7 +26,7 @@ export function useIsAdmin() {
   const [state, setState] = useState<"loading" | "denied" | "allowed">("loading");
   useEffect(() => {
     if (!ready) return;
-    if (!user) return setState("denied");
+    if (!user || !supabase) return setState("denied");
     supabase
       .from("user_roles")
       .select("role")

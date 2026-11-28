@@ -22,7 +22,7 @@ export default function Header(){
  const [open,setOpen]=useState<string|null>(null);
  const [mobile,setMobile]=useState(false);
  const [searchOpen,setSearchOpen]=useState(false);
- useEffect(()=>{void supabase.from("categories").select("id,name,slug,parent_id").order("name").then(({data})=>setCats(data??[]));},[]);
+ useEffect(()=>{if(!supabase)return;void supabase.from("categories").select("id,name,slug,parent_id").order("name").then(({data})=>setCats(data??[]));},[]);
  useEffect(()=>{setOpen(null);setMobile(false);setSearchOpen(false)},[pathname]);
  useEffect(()=>{const handler=(e:KeyboardEvent)=>{if(e.key==="Escape"&&(open||mobile||searchOpen)){setOpen(null);setMobile(false);setSearchOpen(false);trigger.current?.focus()}};window.addEventListener("keydown",handler);return()=>window.removeEventListener("keydown",handler)},[open,mobile,searchOpen]);
  const roots=cats.filter(c=>!c.parent_id);

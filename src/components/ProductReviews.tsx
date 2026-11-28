@@ -25,12 +25,13 @@ export default function ProductReviews({ productId }: { productId: string }) {
   const [busy, setBusy] = useState(false);
 
   const load = async () => {
+    if (!supabase) return;
     const { data } = await supabase.from("product_reviews").select("*").eq("product_id", productId).order("created_at", { ascending: false });
     setReviews((data ?? []) as Review[]);
   };
   useEffect(() => { void load(); }, [productId]);
   useEffect(() => {
-    if (!user) { setCanReview(false); return; }
+    if (!user || !supabase) { setCanReview(false); return; }
     void supabase.rpc("has_purchased", { _user_id: user.id, _product_id: productId }).then(({ data }) => setCanReview(!!data));
   }, [user?.id, productId]);
 
@@ -39,6 +40,7 @@ export default function ProductReviews({ productId }: { productId: string }) {
   const mine = user && reviews.find((r) => r.user_id === user.id);
 
   const submit = async () => {
+    if (!supabase || !user) return;
     if (!body.trim()) return void toast.error("Please write a few words.");
     setBusy(true);
     const { error } = await supabase.from("product_reviews").insert({ product_id: productId, user_id: user!.id, rating, body: body.trim().slice(0, 2000), author_name: (name.trim() || user!.email?.split("@")[0] || "Customer").slice(0, 60) });
@@ -46,8 +48,8 @@ export default function ProductReviews({ productId }: { productId: string }) {
     if (error) return void toast.error("Could not post your review.");
     setBody(""); toast.success("Thanks for your review!"); void load();
   };
-  const toggleHide = async (r: Review) => { await supabase.from("product_reviews").update({ is_hidden: !r.is_hidden }).eq("id", r.id); void load(); };
-  const remove = async (r: Review) => { await supabase.from("product_reviews").delete().eq("id", r.id); void load(); };
+  const toggleHide = async (r: Review) => { if (!supabase) return; await supabase.from("product_reviews").update({ is_hidden: !r.is_hidden }).eq("id", r.id); void load(); };
+  const remove = async (r: Review) => { if (!supabase) return; await supabase.from("product_reviews").delete().eq("id", r.id); void load(); };
 
   return (
     <section className="mx-auto max-w-6xl px-5 pb-16" aria-labelledby="reviews-h">

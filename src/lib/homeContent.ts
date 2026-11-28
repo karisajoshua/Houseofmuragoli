@@ -82,6 +82,10 @@ export function mergeContent<T>(def: T, saved: unknown): T {
 }
 
 export async function loadHomeContent(options?:{strict?:boolean}): Promise<HomeContent> {
+  if (!supabase) {
+    if (options?.strict) throw new Error("Store content is not connected yet.");
+    return HOME_DEFAULTS;
+  }
   const { data,error } = await supabase.from("home_content").select("key,data");
   if(options?.strict&&error)throw new Error("Could not load saved content. Please retry before editing.");
   const out = { ...HOME_DEFAULTS } as Record<string, unknown>;
@@ -95,6 +99,7 @@ export function useImageUrl(value: string) {
   const [url, setUrl] = useState(isPath ? "" : value);
   useEffect(() => {
     if (!isPath) { setUrl(value); return; }
+    if (!supabase) { setUrl(""); return; }
     let live = true;
     supabase.storage.from("marketing-assets").createSignedUrl(value, 3600).then(({ data }) => live && setUrl(data?.signedUrl ?? ""));
     return () => { live = false; };

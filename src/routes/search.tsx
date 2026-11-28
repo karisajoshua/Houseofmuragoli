@@ -12,7 +12,8 @@ export const Route = createFileRoute("/search")({
   loader: async ({ deps }) => {
     const term = deps.q.trim().slice(0, 80);
     const safe = term.replace(/[%,()]/g, " ").trim();
-    if (!safe) return { term, results: [], error: false };
+    if (!safe) return { term, results: [], error: false, unavailable: !supabase };
+    if (!supabase) return { term, results: [], error: false, unavailable: true };
     const { data, error } = await supabase
       .from("products")
       .select(productCardSelect)
@@ -20,7 +21,7 @@ export const Route = createFileRoute("/search")({
       .ilike("name", "%" + safe + "%")
       .order("created_at",{ascending:false})
       .limit(1000);
-    return { term, results: data || [], error: !!error };
+    return { term, results: data || [], error: !!error, unavailable: false };
   },
   head: () => ({
     meta: [
@@ -37,7 +38,7 @@ export const Route = createFileRoute("/search")({
 });
 
 function SearchPage() {
-  const { term, results, error } = Route.useLoaderData();
+  const { term, results, error, unavailable } = Route.useLoaderData();
   const navigate = useNavigate();
   const [q, setQ] = useState(term);
   useEffect(()=>setQ(term),[term]);
@@ -48,7 +49,7 @@ function SearchPage() {
         <input value={q} onChange={(e) => setQ(e.target.value)} aria-label="Search products" placeholder="Search clothes, shoes…" className="min-w-0 flex-1 rounded-xl border bg-background p-4" />
         <button className="rounded-full bg-primary px-6 text-primary-foreground">Search</button>
       </form>
-      <CatalogGrid key={term} products={results} error={error}/>
+      <CatalogGrid key={term} products={results} error={error} unavailable={unavailable}/>
     </main>
   );
 }

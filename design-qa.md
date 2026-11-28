@@ -6,7 +6,7 @@ Source visual truth: `/workspace/scratch/5ba71fee300e/reference/House of Mulagol
 Implementation screenshot: unavailable; the cloud browser returns "Site Unavailable" for the supported preview URL. The preview app itself returned HTTP 200 after allowing its host, but the browser connection remained unavailable. No visual match is claimed.
 
 Viewport: source desktop width 1024px; browser started at 1363 × 936. Same-width capture, density normalization, full-view comparison, focused comparison and mobile inspection could not be completed.
-State: homepage, default content, disconnected local backend used only for compilation and attempted visual QA. The temporary backend shim is ignored locally and is not part of this change.
+State of the original visual review: homepage with default content. Browser visual comparison remains incomplete. The current production build uses the real optional Supabase integration with no mock backend.
 
 ## Changes prepared
 
@@ -24,15 +24,16 @@ The reference's wishlist icon and newsletter submission are not added because th
 
 ## Validation and blockers
 
-- `npm test`: passed, 2 test files / 6 tests covering cart storage, tee totals and WhatsApp order formatting.
+- Current `npm test`: passed, 5 test files / 11 tests, including public client configuration, disconnected homepage behavior, currency-safe WhatsApp cart enquiries, existing cart storage and heritage pricing rules.
+- Built Vercel function: 10 route checks passed with no backend credentials; homepage, catalogue, search, heritage form, roots, contact, checkout, cart and about returned HTTP 200; an unknown product returned the expected HTTP 404.
 - `git diff --check`: passed.
 - Baseline `npm run build`, before visual edits: failed because `src/integrations/supabase/client` and three inherited children's hero asset modules were missing.
 - The new local photographs remove the inherited missing hero imports.
-- `npx vite build` succeeds only with the temporary, disconnected, locally ignored Supabase shim. This is not a production build pass.
-- Production build remains blocked by absent Supabase client/types. Type checking also exposes pre-existing missing account/admin/checkout routes and issues in the product, shop and custom-order routes. No unrelated backend or route reconstruction is included in this visual change.
+- Current `npm run build`: passed, including strict TypeScript checks and Vercel server/static output, without backend credentials or a mock backend.
+- Build repair: checked-in independent Supabase client/schema types, guarded disconnected data access, corrected custom-order types, and restored the missing manual WhatsApp checkout route. Existing client form pricing and cart calculations are retained. Account/admin screens remain outside this build repair.
 - Primary browser interactions: not verified, blocked by browser preview access.
 - Console errors: not verified, blocked by browser preview access.
 
 ## Required follow-up
 
-Restore this project's independent Supabase source/configuration, resolve the existing build gaps, open the preview at 1024px and mobile widths, and compare full-page and focused hero/navigation/card captures against the saved reference. Fix any visible P0/P1/P2 differences and repeat the comparison before marking this implementation verified or deploying it.
+Configure this store’s independent backend when a live catalogue is needed. Complete the remaining visual review at 1024px and mobile widths, comparing full-page and focused hero/navigation/card captures against the saved reference. Fix any visible P0/P1/P2 differences and repeat the comparison before marking this implementation verified or deploying it.

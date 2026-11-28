@@ -18,7 +18,7 @@ export default function ProductImage({
   useEffect(() => {
     setUrl(null);
     setFailed(false);
-    if (!path || path.startsWith("/") || path.includes("..")) return;
+    if (!path || path.startsWith("/") || path.includes("..") || !supabase) return;
     let live = true;
     supabase.storage
       .from(bucket)

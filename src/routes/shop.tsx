@@ -13,6 +13,7 @@ export const Route = createFileRoute("/shop")({
   }),
   loaderDeps: ({ search }) => search,
   loader: async ({ deps }) => {
+    if (!supabase) return { products: [], error: false, parent: undefined, subcategories: [], current: deps.category, title: "Explore the collection", unavailable: true };
     let q = supabase
       .from("products")
       .select(`${productCardSelect},categories(name,slug)`)
@@ -31,7 +32,7 @@ export const Route = createFileRoute("/shop")({
     const products = (data || [])
       .filter((p) => !deps.category || (p.categories?.slug != null && allowed.has(p.categories.slug)))
       .filter((p) => !deps.sale || p.product_variants.some((v) => v.active && v.compare_at_price_cents != null && v.compare_at_price_cents > v.price_cents));
-    return { products, error: !!error, parent, subcategories, current: deps.category, title: current?.name ?? (deps.sale ? "Sale" : "Explore the collection") };
+    return { products, error: !!error, parent, subcategories, current: deps.category, unavailable: false, title: current?.name ?? (deps.sale ? "Sale" : "Explore the collection") };
   },
   head: ({match}) => ({
     links:[{rel:"canonical",href:"https://leosshop.vercel.app/shop"+(match.search.category?`?category=${encodeURIComponent(match.search.category)}`:match.search.age?`?age=${encodeURIComponent(match.search.age)}`:match.search.sale?"?sale=true":"")}],
@@ -48,12 +49,12 @@ export const Route = createFileRoute("/shop")({
 });
 
 function Shop() {
- const {products,error,parent,subcategories,current,title}=Route.useLoaderData();
+ const {products,error,parent,subcategories,current,title,unavailable}=Route.useLoaderData();
  return <main className="mx-auto max-w-[1440px] px-4 py-6 text-[#172453] md:px-8">
  <nav className="mb-4 text-xs"><Link to="/">Home</Link> / {title}</nav>
  <section className="mb-8 bg-[#fff8ef] px-6 py-10 text-center md:py-14"><h1 className="text-3xl font-bold md:text-4xl">{title}</h1><p className="mt-3 text-sm">Discover clothing and footwear for every little adventure.</p></section>
  {parent&&subcategories.length>0&&<nav aria-label="Categories" className="mb-8 flex flex-wrap gap-2"><Link to="/shop" search={{category:parent.slug}} className="rounded-full border px-4 py-2 text-sm">All {parent.name}</Link>{subcategories.map(c=><Link key={c.id} to="/shop" search={{category:c.slug}} className={"rounded-full border px-4 py-2 text-sm "+(current===c.slug?"bg-[#172453] text-white":"")}>{c.name}</Link>)}</nav>}
- <CatalogGrid key={title} products={products} error={error}/>
+ <CatalogGrid key={title} products={products} error={error} unavailable={unavailable}/>
  </main>;
 }
 

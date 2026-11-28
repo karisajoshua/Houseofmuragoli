@@ -19,7 +19,24 @@ React, TypeScript, Tailwind CSS, Supabase and Vercel are proposed. Reuse suitabl
 Upload brand and website imagery under [`public/images/`](public/images/README.md). Store approved design references under `docs/design/`. Never commit secrets or private customer information. Product imagery can later be managed through the independent admin dashboard and storage.
 
 ## Status
-Documentation and asset organization only. Application code, database, payment integrations and deployment are not yet implemented. Sample products, prices, logo and cultural motifs in the visual concept are provisional.
+The React/TanStack storefront builds for Vercel and supports the existing personalised heritage order form and manual WhatsApp ordering. The catalogue and saved marketing content use this store’s own Supabase project when configured. Without backend settings, the homepage uses its default content and the catalogue directs visitors to personalised orders. Product concept images are previews, not confirmed stock. Customer account/admin pages and online payment processing remain future work.
 
 ## Brand naming
 Use **House of Mulagoli** in customer-facing content. The existing repository slug is `Houseofmuragoli`.
+
+## Development and deployment
+
+Use Node.js 24, then run:
+
+```sh
+npm ci
+npm run build
+npm test
+npm run dev
+```
+
+The build retains strict TypeScript checks and emits Vercel Build Output API files under `.vercel/output/` through Nitro's `vercel` preset. The committed npm lockfile makes clean installs reproducible.
+
+For an independent catalogue, copy `.env.example` to `.env` and set `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY` (or the legacy public `VITE_SUPABASE_ANON_KEY`). Configure the same public values on Vercel and redeploy. Never use another store's project, customer data, or a service-role/secret key. The checked-in database types describe the schema expected by the reused catalogue components; they do not create tables or connect to another database. No migration is performed by this application build.
+
+The existing four-house form keeps its KES 1,500 tee price and 5% discount for three or more tees. Cart checkout sends an enquiry to WhatsApp for confirmation; it does not charge a customer, create a paid order, or clear their bag automatically.

@@ -50,6 +50,7 @@ function Rotator({ slides, interval = 5000, animation = "fade", tall }: { slides
 export function HeroBanners({ fallback }: { fallback: ReactNode }) {
   const [slides, setSlides] = useState<Slide[] | null>(null);
   useEffect(() => {
+    if (!supabase) return;
     supabase.from("hero_banners").select("*").eq("is_active", true).order("display_order")
       .then(({ data }) => setSlides((data ?? []).filter((b) => isLive(b))));
   }, []);
@@ -61,6 +62,7 @@ export function DynamicBanner({ placement }: { placement: DynamicPlacement }) {
   const [rows, setRows] = useState<Tables<"dynamic_banners">[]>([]);
   const mobile = useIsMobile();
   useEffect(() => {
+    if (!supabase) return;
     supabase.from("dynamic_banners").select("*").eq("placement", placement).eq("is_active", true).order("display_order")
       .then(({ data }) => setRows((data ?? []).filter((b) => isLive(b))));
   }, [placement]);
@@ -72,9 +74,9 @@ export function DynamicBanner({ placement }: { placement: DynamicPlacement }) {
 
 export function PromoStrip() {
   const [rows, setRows] = useState<Tables<"promotions">[]>([]);
-  useEffect(() => { supabase.from("promotions").select("*").eq("is_active", true).order("display_order").then(({ data }) => setRows(data ?? [])); }, []);
+  useEffect(() => { if (!supabase) return; supabase.from("promotions").select("*").eq("is_active", true).order("display_order").then(({ data }) => setRows(data ?? [])); }, []);
   const [catalog, setCatalog] = useState<CardProduct[]>([]);
-  useEffect(() => { void supabase.from("products").select(productCardSelect).eq("status", "active").then(({ data }) => setCatalog(data ?? [])); }, []);
+  useEffect(() => { if (!supabase) return; void supabase.from("products").select(productCardSelect).eq("status", "active").then(({ data }) => setCatalog(data ?? [])); }, []);
   const brands = rows.filter((r) => r.placement === "featured_brands");
   const products = rows.filter((r) => r.placement === "featured_products");
   if (!rows.length) return null;
@@ -90,6 +92,7 @@ export function PromoStrip() {
 export function DealsSection({ title }: { title: string }) {
   const [items, setItems] = useState<CardProduct[]>([]);
   useEffect(() => {
+    if (!supabase) return;
     supabase.from("products").select(productCardSelect).eq("status", "active").limit(60)
       .then(({ data }) => setItems((data ?? []).filter((p) => p.product_variants.some((v) => v.active && v.compare_at_price_cents != null && v.compare_at_price_cents > v.price_cents)).slice(0, 8)));
   }, []);

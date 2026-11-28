@@ -13,6 +13,7 @@ const previews = [
 export default function HomeArrivals() {
   const [products, setProducts] = useState<CardProduct[]>([]);
   useEffect(() => {
+    if (!supabase) return;
     let live = true;
     void supabase.from("products").select(productCardSelect).eq("status", "active").order("created_at", { ascending: false }).limit(4).then(({ data }) => { if (live) setProducts(data ?? []); });
     return () => { live = false; };

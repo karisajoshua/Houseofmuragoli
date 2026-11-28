@@ -14,6 +14,7 @@ import { ShoppingBag } from "lucide-react";
 
 export const Route = createFileRoute("/product/$slug")({
   loader: async ({ params }) => {
+    if (!supabase) throw notFound();
     const { data: p, error } = await supabase
       .from("products")
       .select("id,name,slug,product_banner,description,seo_title,seo_description,material,care_instructions,key_features,specifications,whats_in_box,product_variants(id,size,color,currency,price_cents,compare_at_price_cents,image_id,stock_quantity,active),product_images(id,storage_path,sort_order,alt_text,variant_id)")
@@ -52,7 +53,7 @@ function ProductPage() {
   const [id, setId] = useState(defaultPurchasableVariant(p.product_variants)?.id || "");
   const [message, setMessage] = useState("");
   const [related,setRelated]=useState<CardProduct[]>([]);
-  useEffect(()=>{let live=true;setId(defaultPurchasableVariant(p.product_variants)?.id||"");setMessage("");void supabase.from("products").select(productCardSelect).eq("status","active").neq("id",p.id).limit(4).then(({data})=>{if(live)setRelated(data??[])});return()=>{live=false}},[p.id]);
+  useEffect(()=>{let live=true;setId(defaultPurchasableVariant(p.product_variants)?.id||"");setMessage("");if(!supabase)return;void supabase.from("products").select(productCardSelect).eq("status","active").neq("id",p.id).limit(4).then(({data})=>{if(live)setRelated(data??[])});return()=>{live=false}},[p.id]);
   const selectedVariant = p.product_variants.find(v=>v.id===id && v.active) ?? defaultPurchasableVariant(p.product_variants);
   const selected = variants.find(v => v.variantId === selectedVariant?.id);
   const photos = variantGallery(p.product_images, p.product_variants.filter(v=>v.active), selectedVariant);
