@@ -3,7 +3,7 @@ import { HOME_DEFAULTS, loadHomeContent } from "@/lib/homeContent";
 import { Link, useRouterState } from "@tanstack/react-router";
 import { ArrowRight, Instagram, Facebook, Mail } from "lucide-react";
 import Brand from "@/components/Brand";
-const groups = [{ title: "Shop", links: [["Avakizungu","/shop?category=avakizungu"],["Avakirima","/shop?category=avakirima"],["Avamavi","/shop?category=avamavi"],["Avasaali","/shop?category=avasaali"],["Collections","/shop"]] }, { title: "About", links: [["Our Heritage", "/our-roots"], ["Our Story", "/about"], ["Custom Orders", "/custom-orders"]] }, { title: "Customer Care", links: [["Contact Us", "/contact"], ["Delivery & Returns", "/help/delivery"], ["Size Guide", "/help/size"], ["FAQs", "/help/faq"], ["Shopping Bag", "/cart"]] }];
+const groups = [{ title: "Shop", links: [["Avakizungu","/shop?category=avakizungu"],["Avakirima","/shop?category=avakirima"],["Avamavi","/shop?category=avamavi"],["Avasaali","/shop?category=avasaali"],["Collections","/shop"]] }, { title: "About", links: [["Our Heritage", "/our-roots"], ["Our Story", "/about"], ["Custom Orders", "/custom-orders"]] }, { title: "Customer Care", links: [["Contact Us", "/contact"], ["Delivery & Returns", "/help/delivery"], ["Size Guide", "/help/size"], ["FAQs", "/help/faq"], ["My Orders","/orders"], ["My Account","/account"], ["Shopping Bag", "/cart"]] }];
 export default function StoreFooter() {
   const path = useRouterState({ select: s => s.location.pathname });
   const [footer, setFooter] = useState(HOME_DEFAULTS.footer);

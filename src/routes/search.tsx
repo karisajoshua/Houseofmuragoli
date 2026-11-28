@@ -27,9 +27,9 @@ export const Route = createFileRoute("/search")({
     meta: [
       { title: "Search | House of Mulogoli" },
       {name:"robots",content:"noindex,follow"},
-      { name: "description", content: "Search House of Mulogoli children's clothing and footwear." },
+      { name: "description", content: "Search House of Mulogoli heritage apparel." },
       { property: "og:title", content: "Search | House of Mulogoli" },
-      { property: "og:description", content: "Search House of Mulogoli children's clothing and footwear." },
+      { property: "og:description", content: "Search House of Mulogoli heritage apparel." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -46,7 +46,7 @@ function SearchPage() {
     <main className="mx-auto max-w-6xl px-5 py-14">
       <h1 className="mb-6 font-serif text-4xl text-brand-forest">Search House of Mulogoli</h1>
       <form className="mb-10 flex gap-3" onSubmit={(e) => { e.preventDefault(); navigate({ to: "/search", search: { q } }); }}>
-        <input value={q} onChange={(e) => setQ(e.target.value)} aria-label="Search products" placeholder="Search clothes, shoes…" className="min-w-0 flex-1 rounded-xl border bg-background p-4" />
+        <input value={q} onChange={(e) => setQ(e.target.value)} aria-label="Search products" placeholder="Search houses, subclans, tees…" className="min-w-0 flex-1 rounded-xl border bg-background p-4" />
         <button className="rounded-full bg-primary px-6 text-primary-foreground">Search</button>
       </form>
       <CatalogGrid key={term} products={results} error={error} unavailable={unavailable}/>

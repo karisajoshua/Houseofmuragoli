@@ -1,4 +1,4 @@
-# House of Mulagoli
+# House of Mulogoli
 
 **Wear Your Roots.**
 
@@ -8,21 +8,21 @@ A premium African heritage apparel e-commerce platform celebrating Maragoli iden
 Combine contemporary fashion, cultural storytelling and a refined shopping experience. The approved homepage concept uses ivory, obsidian, antique gold and forest green, editorial photography, elegant serif typography and restrained decorative patterns.
 
 ## Planned storefront
-- Home, Men, Women, Unisex, Accessories, Collections, Our Heritage and Our Story.
+- Home, four ancestral houses, Our Roots, About and Custom Orders.
 - Product variants, colour swatches, search, filters, wishlist, cart, checkout and customer accounts.
 - Admin dashboard for products, inventory, orders and editable homepage content.
 
 ## Technical direction
-React, TypeScript, Tailwind CSS, Supabase and Vercel are proposed. Reuse suitable Leo’s Shop functionality after reviewing its source, but maintain independent credentials, databases, storage and customer data. Payment and shipping providers are pending confirmation.
+React, TypeScript, Tailwind CSS, Supabase and Vercel are proposed. Reuse suitable existing commerce functionality after reviewing its source, but maintain independent credentials, databases, storage and customer data. Payment and shipping providers are pending confirmation.
 
 ## Assets
 Upload brand and website imagery under [`public/images/`](public/images/README.md). Store approved design references under `docs/design/`. Never commit secrets or private customer information. Product imagery can later be managed through the independent admin dashboard and storage.
 
 ## Status
-The React/TanStack storefront builds for Vercel and supports the existing personalised heritage order form and manual WhatsApp ordering. The catalogue and saved marketing content use this store’s own Supabase project when configured. Without backend settings, the homepage uses its default content and the catalogue directs visitors to personalised orders. Product concept images are previews, not confirmed stock. Customer account/admin pages and online payment processing remain future work.
+The React/TanStack storefront builds for Vercel and supports the existing personalised heritage order form and manual WhatsApp ordering. The catalogue and saved marketing content use this store’s own Supabase project when configured. Without backend settings, the homepage uses its default content and the catalogue directs visitors to personalised orders. Product concept images are previews, not confirmed stock. Customer account pages are implemented; admin and online payment processing remain future work.
 
 ## Brand naming
-Use **House of Mulagoli** in customer-facing content. The existing repository slug is `Houseofmuragoli`.
+Use **House of Mulogoli** in customer-facing content. The existing repository slug is `Houseofmuragoli`.
 
 ## Development and deployment
 

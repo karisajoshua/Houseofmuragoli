@@ -34,7 +34,7 @@ export default function Header(){
  const searchForm=<form onSubmit={submit} className="mx-auto flex w-full max-w-[1160px] items-center border border-[#b69755] bg-white px-4"><Search size={18} aria-hidden/><input aria-label="Search products" placeholder="Search the collection" value={q} onChange={e=>setQ(e.target.value)} className="min-h-11 min-w-0 flex-1 bg-transparent px-3 text-sm outline-none"/><button type="submit" className="min-h-11 px-2 text-sm font-semibold">Search</button></form>;
  if(pathname.startsWith("/admin"))return null;
  return <header className="hom-header">
- <div className="hom-topbar"><span className="hom-country"><Globe2 size={13}/> Kenya (KES)</span>{settings.announcement_visible&&settings.announcement&&<p>{settings.announcement}</p>}<div><a href="https://wa.me/254708104701">Track Order</a><a href="/account"><UserRound size={13}/> My Account</a></div></div>
+ <div className="hom-topbar"><span className="hom-country"><Globe2 size={13}/> Kenya (KES)</span>{settings.announcement_visible&&settings.announcement&&<p>{settings.announcement}</p>}<div><a href="/orders">Track Order</a><a href="/account"><UserRound size={13}/> My Account</a></div></div>
  <div className="hom-header-main">
  <div className="hom-mobile-actions"><button aria-label={mobile?"Close navigation":"Open navigation"} aria-controls="mobile-navigation" aria-expanded={mobile} onClick={e=>{trigger.current=e.currentTarget;setMobile(v=>!v);setOpen(null);setSearchOpen(false)}} className="hom-icon-button">{mobile?<X/>:<Menu/>}</button></div>
  <Brand onClick={close}/>
