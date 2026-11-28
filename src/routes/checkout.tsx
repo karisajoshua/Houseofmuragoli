@@ -1,5 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useCart } from "@/components/CartProvider";
+import {cartDiscount} from "@/lib/cartDiscount";
+import {money} from "@/lib/money";
 import { CartItems } from "@/components/CartContents";
 import { cartWhatsappOrder } from "@/lib/cartWhatsapp";
 
@@ -14,6 +16,7 @@ function Checkout() {
     <h1 className="mb-6 font-serif text-4xl">Arrange your order</h1>
     {items.length ? <>
       <CartItems />
+      {cartDiscount(items)>0&&<p className="my-4 font-semibold">5% tee discount: − {money(cartDiscount(items),"KES")}</p>}
       <p className="my-6 leading-relaxed">Send your bag to us on WhatsApp to confirm stock, discounts, delivery and the final price. Payment is arranged directly after confirmation.</p>
       <a className="hom-button" href={cartWhatsappOrder(items)}>Continue on WhatsApp</a>
       <Link to="/cart" className="ml-5 inline-block py-3 underline">Back to your bag</Link>
