@@ -20,8 +20,6 @@ export const Route = createFileRoute("/shop")({
       .eq("status", "active")
       .order("created_at", { ascending: false })
       .limit(1000);
-    if (deps.age === "baby") q = q.lte("age_min_months", 36);
-    if (deps.age === "kids") q = q.gte("age_max_months", 36);
     const [{ data, error }, { data: cats }] = await Promise.all([q, supabase.from("categories").select("id,name,slug,parent_id").order("name")]);
     const all = cats ?? [];
     const current = all.find((c) => c.slug === deps.category);
@@ -35,12 +33,12 @@ export const Route = createFileRoute("/shop")({
     return { products, error: !!error, parent, subcategories, current: deps.category, unavailable: false, title: current?.name ?? (deps.sale ? "Sale" : "Explore the collection") };
   },
   head: ({match}) => ({
-    links:[{rel:"canonical",href:"https://leosshop.vercel.app/shop"+(match.search.category?`?category=${encodeURIComponent(match.search.category)}`:match.search.age?`?age=${encodeURIComponent(match.search.age)}`:match.search.sale?"?sale=true":"")}],
+    links:[{rel:"canonical",href:"/shop"+(match.search.category?`?category=${encodeURIComponent(match.search.category)}`:match.search.age?`?age=${encodeURIComponent(match.search.age)}`:match.search.sale?"?sale=true":"")}],
     meta: [
-      { title: "Shop kids' clothes & shoes | Leo's" },
-      { name: "description", content: "Explore clothing and shoes for ages 0–14 at Leo's." },
-      { property: "og:title", content: "Shop kids' clothes & shoes | Leo's" },
-      { property: "og:description", content: "Explore clothing and shoes for ages 0–14 at Leo's." },
+      { title: "Shop heritage tees | House of Mulogoli" },
+      { name: "description", content: "Find your house and personalize your heritage tee." },
+      { property: "og:title", content: "Shop heritage tees | House of Mulogoli" },
+      { property: "og:description", content: "Find your house and personalize your heritage tee." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -50,11 +48,11 @@ export const Route = createFileRoute("/shop")({
 
 function Shop() {
  const {products,error,parent,subcategories,current,title,unavailable}=Route.useLoaderData();
- return <main className="mx-auto max-w-[1440px] px-4 py-6 text-[#172453] md:px-8">
+ return <main className="mx-auto max-w-[1440px] px-4 py-6 text-[#304737] md:px-8">
  <nav className="mb-4 text-xs"><Link to="/">Home</Link> / {title}</nav>
- <section className="mb-8 bg-[#fff8ef] px-6 py-10 text-center md:py-14"><h1 className="text-3xl font-bold md:text-4xl">{title}</h1><p className="mt-3 text-sm">Discover clothing and footwear for every little adventure.</p></section>
- {parent&&subcategories.length>0&&<nav aria-label="Categories" className="mb-8 flex flex-wrap gap-2"><Link to="/shop" search={{category:parent.slug}} className="rounded-full border px-4 py-2 text-sm">All {parent.name}</Link>{subcategories.map(c=><Link key={c.id} to="/shop" search={{category:c.slug}} className={"rounded-full border px-4 py-2 text-sm "+(current===c.slug?"bg-[#172453] text-white":"")}>{c.name}</Link>)}</nav>}
- <CatalogGrid key={title} products={products} error={error} unavailable={unavailable}/>
+ <section className="mb-8 bg-[#fff8ef] px-6 py-10 text-center md:py-14"><h1 className="text-3xl font-bold md:text-4xl">{title}</h1><p className="mt-3 text-sm">Find your house. Wear your name.</p></section>
+ {parent&&subcategories.length>0&&<nav aria-label="Categories" className="mb-8 flex flex-wrap gap-2"><Link to="/shop" search={{category:parent.slug}} className="rounded-full border px-4 py-2 text-sm">All {parent.name}</Link>{subcategories.map(c=><Link key={c.id} to="/shop" search={{category:c.slug}} className={"rounded-full border px-4 py-2 text-sm "+(current===c.slug?"bg-[#304737] text-white":"")}>{c.name}</Link>)}</nav>}
+ <nav className="mb-6 flex flex-wrap gap-3" aria-label="Houses"><Link to="/shop" search={{category:"avakizungu"}} className="border px-4 py-2">Avakizungu</Link><Link to="/shop" search={{category:"avakirima"}} className="border px-4 py-2">Avakirima</Link><Link to="/shop" search={{category:"avamavi"}} className="border px-4 py-2">Avamavi</Link><Link to="/shop" search={{category:"avasaali"}} className="border px-4 py-2">Avasaali</Link></nav><a href="/custom-orders" className="mb-6 block underline">Order a made-to-order heritage tee — KES 1,500</a><CatalogGrid key={title} products={products} error={error} unavailable={unavailable}/>
  </main>;
 }
 

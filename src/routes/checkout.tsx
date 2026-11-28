@@ -4,7 +4,7 @@ import { CartItems } from "@/components/CartContents";
 import { cartWhatsappOrder } from "@/lib/cartWhatsapp";
 
 export const Route = createFileRoute("/checkout")({
-  head: () => ({ meta: [{ title: "Arrange your order | House of Mulagoli" }, { name: "robots", content: "noindex,follow" }] }),
+  head: () => ({ meta: [{ title: "Arrange your order | House of Mulogoli" }, { name: "robots", content: "noindex,follow" }] }),
   component: Checkout,
 });
 

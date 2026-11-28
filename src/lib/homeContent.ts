@@ -6,50 +6,32 @@ const u = (id: string, w = 320) => `https://images.unsplash.com/${id}?w=${w}&q=8
 /** Default homepage text and pictures; admins override any field from the dashboard. */
 export const HOME_DEFAULTS = {
   help: {
- about:{title:"About Leo's",sections:[{heading:"Little styles. Big adventures.",text:"Leo's brings together clothing and footwear for babies, toddlers, children and teens. Explore our collection for everyday outfits and special occasions."}]},
- contact:{title:"Contact us",sections:[{heading:"Order enquiries",text:"Sign in to view your orders and order details. A public customer service email and contact form have not yet been published."}]},
- faq:{title:"Frequently asked questions",sections:[{heading:"How do I choose a size?",text:"Select a colour and an available size on the product page. Available sizes vary by product."},{heading:"How do I track my order?",text:"Sign in and visit My orders to see your order information."},{heading:"How do I pay?",text:"Online payment is not currently available. Payment is arranged after order placement."}]},
- delivery:{title:"Delivery & returns",sections:[{heading:"Delivery options",text:"Standard and express delivery options are shown at checkout. Shipping costs and applicable taxes are calculated using your destination and order details."},{heading:"Returns",text:"The full returns policy has not yet been published. Confirm applicable return arrangements before ordering."}]},
- size:{title:"Size guide",sections:[{heading:"Choosing the right size",text:"Check the available sizes on each product page. Measure your child's height, chest and waist for clothing, and foot length for footwear. Sizing can vary by brand and style."},{heading:"Product-specific measurements",text:"Verified measurement charts have not yet been published. Do not assume that age labels correspond to exact measurements."}]},
+ about:{title:"About House of Mulogoli",sections:[{heading:"Find your house. Wear your name.",text:"Heritage apparel celebrating Maragoli identity."}]},
+ contact:{title:"Contact us",sections:[{heading:"Order enquiries",text:"WhatsApp 0708 104 701 or email houseofmulogoli@gmail.com."}]},
+ faq:{title:"Frequently asked questions",sections:[{heading:"How much is a tee?",text:"KES 1,500 for standard colours. Save 5% on three or more tees."},{heading:"Can I personalize a tee?",text:"Yes. Request your subclan, home town and preferred colour."},{heading:"How do I pay?",text:"Arrange M-Pesa payment through WhatsApp."},{heading:"How long does printing take?",text:"Confirm turnaround with us before ordering."}]},
+ delivery:{title:"Delivery & returns",sections:[{heading:"Delivery options",text:"Nairobi rider or pickup; countrywide courier or matatu parcel. Confirm availability, prices and timelines before paying."},{heading:"Returns",text:"Final exchange and returns terms await merchant approval."}]},
+ size:{title:"Size guide",sections:[{heading:"Choosing the right size",text:"Measure a well-fitting tee across the chest and from shoulder to hem. Contact us to confirm supplier measurements."},{heading:"Measurement chart",text:"Verified chest and length measurements are pending."}]},
  privacy:{title:"Privacy policy",sections:[{heading:"Policy pending publication",text:"The complete privacy policy is awaiting merchant approval. Account and delivery details are used in the existing order workflow. This page is not a complete privacy notice."}]},
  terms:{title:"Terms & conditions",sections:[{heading:"Terms pending publication",text:"The complete store terms are awaiting merchant approval. Review your order details, delivery costs and payment arrangements before placing an order."}]}
 },
-  footer: { heading:"Become Part of the House.", description:"Discover our heritage, collections and the stories behind them.", button:"Get in touch", instagram:"", facebook:"", tiktok:"", pinterest:"" },
+  footer: { heading:"Become Part of the House.", description:"Discover our heritage, collections and the stories behind them.", button:"Get in touch", instagram:"", facebook:"", tiktok:"https://www.tiktok.com/@houseofmulogoli", pinterest:"" },
   layout: { section_order: ["tiles","arrivals","category_banner","community","benefits","intro","circles","features","marketing_banners","brand_copy"], hero_destination:"/shop", intro_destination:"/shop", community_destination:"/our-roots" },
-  storefront: { announcement: "FROM MARAGOLI TO THE WORLD", announcement_visible: true, tiles_visible: true, circles_visible: false, intro_visible: false, features_visible: false, benefits_visible: true, community_visible: true, brand_copy_visible: false, tiles_heading: "Find Your Expression", intro_button: "Shop favourites", community_title: "We Are Our Roots.", community_text: "From the hills of Maragoli to every corner of the world. House of Mulagoli is a celebration of who we are, where we come from and the legacy we carry forward.", community_button: "Discover our heritage", brand_title: "Children’s clothing and footwear", brand_text: "Explore Leo’s collection of clothing and footwear for little ones and growing kids.", brand_more: "Browse everyday outfits, baby essentials and shoes to find styles for your family’s next adventure." },
+  storefront: { announcement: "5% OFF THREE OR MORE TEES", announcement_visible: true, tiles_visible: true, circles_visible: false, intro_visible: false, features_visible: false, benefits_visible: true, community_visible: true, brand_copy_visible: false, tiles_heading: "Find Your House", intro_button: "Shop favourites", community_title: "We Are Our Roots.", community_text: "From the hills of Maragoli to every corner of the world. House of Mulogoli is a celebration of who we are, where we come from and the legacy we carry forward.", community_button: "Discover our heritage", brand_title: "Premium heritage tees", brand_text: "Celebrate your clan with personalized heritage tees.", brand_more: "Choose your house, colour and home town." },
   hero: {
-    eyebrow: "THE HERITAGE COLLECTION", title: "Wear Your", title_accent: "Roots.",
+    eyebrow: "THE HERITAGE COLLECTION", title: "Wear your clan.", title_accent: "Carry your name.",
     description: "A heritage inherited. An identity celebrated. Apparel for the Maragoli, by the Maragoli.",
     button: "Explore the collection", mobile_images: ["","",""], images: ["/images/hero/heritage-hero.webp"],
     perks: [
-      { title: "Fast Shipping", text: "Canada & USA" },
-      { title: "Secure Payments", text: "Powered by Stripe*" },
-      { title: "Easy Returns", text: "Hassle-free*" },
+      { title: "Fast Shipping", text: "Confirm delivery on WhatsApp" },
+      { title: "Secure Payments", text: "Arrange M-Pesa on WhatsApp" },
+      { title: "Easy Returns", text: "Confirm exchange terms" },
     ],
   },
-  categories: { items: [
-    { name: "Men", detail: "Explore Collection", image: "/images/categories/men.webp" },
-    { name: "Women", detail: "Explore Collection", image: "/images/categories/women.webp" },
-    { name: "Unisex", detail: "Explore Collection", image: "/images/categories/unisex.webp" },
-    { name: "Accessories", detail: "Explore Collection", image: "/images/products/house-cap.webp" },
-  ] },
-  promos: { items: [
-    { kicker: "Everyday favourites", title: "Kids' Clothing", text: "Everyday styles they'll love", button: "Shop Clothing →", image: "" },
-    { kicker: "Step into fun", title: "Kids' Shoes", text: "Stylish, durable and comfortable", button: "Shop Shoes →", image: "" },
-    { kicker: "Just landed", title: "New Arrivals", text: "Fresh styles for every season", button: "Shop New Arrivals →", image: "" },
-  ] },
-  ages: { heading: "Shop by Age", items: [
-    { name: "Baby", age: "0–2 Years", image: u("photo-1515488042361-ee00e0ddd4e4") },
-    { name: "Toddlers", age: "2–4 Years", image: u("photo-1503454537195-1dcabb73ffb9") },
-    { name: "Kids", age: "5–9 Years", image: u("photo-1503919005314-30d93d07d823") },
-    { name: "Pre-Teens", age: "10–12 Years", image: u("photo-1503454537195-1dcabb73ffb9") },
-    { name: "Teens", age: "13–14 Years", image: u("photo-1503919005314-30d93d07d823") },
-  ] },
-  collections: { items: [
-    { title: "Girls Collection", text: "Pretty styles for bold personalities.", button: "Shop Girls →", image: u("photo-1503919005314-30d93d07d823", 1000) },
-    { title: "Boys Collection", text: "Everyday comfort for every adventure.", button: "Shop Boys →", image: u("photo-1503454537195-1dcabb73ffb9", 1000) },
-  ] },
-  featured: { heading: "Featured Products", empty_title: "Our first collection is coming soon", empty_text: "Beautiful everyday styles for little adventures." },
+  categories: { items: [{"name":"Avakizungu","detail":"Explore Collection","image":"/images/hero/heritage-hero.webp"},{"name":"Avakirima","detail":"Explore Collection","image":"/images/hero/heritage-hero.webp"},{"name":"Avamavi","detail":"Explore Collection","image":"/images/hero/heritage-hero.webp"},{"name":"Avasaali","detail":"Explore Collection","image":"/images/hero/heritage-hero.webp"}] },
+  promos: { items: [] as {kicker:string;title:string;text:string;button:string;image:string}[] },
+  ages: { heading: "Find your house", items: [] as {name:string;age:string;image:string}[] },
+  collections: { items: [] as {title:string;text:string;button:string;image:string}[] },
+  featured: { heading: "Featured Products", empty_title: "Our first collection is coming soon", empty_text: "Personalized heritage tees." },
   adventure: { title: "Made for Every Adventure", text: "Quality, comfort and style for every season.", button: "Explore the Collection →", image: "/images/heritage/maragoli-hills.webp" },
   benefits: { items: [
     { title: "Delivery enquiries", text: "To the Maragoli and beyond" },
@@ -60,8 +42,8 @@ export const HOME_DEFAULTS = {
 export type HomeContent = typeof HOME_DEFAULTS;
 export type HomeKey = keyof HomeContent;
 export const HOME_LABELS: Record<HomeKey, string> = {
-  layout: "Homepage layout and links", help: "Customer support and policies", footer: "Footer and social links", storefront: "Storefront settings", hero: "Hero (top slideshow)", categories: "Category circles", promos: "Promo cards", ages: "Shop by age",
-  collections: "Girls / Boys collections", featured: "Featured products", adventure: "Adventure strip", benefits: "Benefits row",
+  layout: "Homepage layout and links", help: "Customer support and policies", footer: "Footer and social links", storefront: "Storefront settings", hero: "Hero (top slideshow)", categories: "Category circles", promos: "Promo cards", ages: "House directory",
+  collections: "Heritage collections", featured: "Featured products", adventure: "Adventure strip", benefits: "Benefits row",
 };
 
 /** Deep-merge saved overrides onto defaults, keeping default array lengths/shape when saved data is partial. */

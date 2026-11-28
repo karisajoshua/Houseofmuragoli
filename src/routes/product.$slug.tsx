@@ -26,10 +26,10 @@ export const Route = createFileRoute("/product/$slug")({
     return p;
   },
   head: ({ loaderData }) => {
-    const t = loaderData ? `${loaderData.seo_title || loaderData.name} | Leo's` : "Product | Leo's";
-    const d = loaderData?.seo_description || loaderData?.description || "Comfortable everyday styles for little adventures.";
+    const t = loaderData ? `${loaderData.seo_title || loaderData.name} | House of Mulogoli` : "Product | House of Mulogoli";
+    const d = loaderData?.seo_description || loaderData?.description || "Premium heritage apparel celebrating Maragoli identity.";
     return {
-      links:loaderData?[{rel:"canonical",href:`https://leosshop.vercel.app/product/${encodeURIComponent(loaderData.slug)}`}]:[],
+      links:loaderData?[{rel:"canonical",href:`/product/${encodeURIComponent(loaderData.slug)}`}]:[],
       meta: [
         { title: t },
         { name: "description", content: d },
@@ -60,13 +60,13 @@ function ProductPage() {
 
   return (
     <>
-    <main className="mx-auto max-w-[1440px] px-4 py-6 text-[#172453] md:px-8">
+    <main className="mx-auto max-w-[1440px] px-4 py-6 text-[#304737] md:px-8">
       <nav aria-label="Breadcrumb" className="mb-5 text-xs"><Link to="/">Home</Link> / <Link to="/shop">Shop</Link> / {p.name}</nav>
       <div className="grid items-start gap-8 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
       <div className="min-w-0"><ProductBanner banner={p.product_banner}/><div className="flex snap-x snap-mandatory gap-2 overflow-x-auto md:grid md:grid-cols-2 md:overflow-visible">{photos.length?photos.map(i=><div key={i.id} className="w-[88%] shrink-0 snap-start md:w-full"><ProductImage path={i.storage_path} alt={i.alt_text||p.name} className="aspect-square w-full"/></div>):<ProductImage path={firstImage(p.product_images)} alt={p.name} className="aspect-square w-full"/>}</div>{photos.length>1&&<p className="mt-2 text-center text-xs md:hidden">Swipe to view all {photos.length} photos</p>}</div>
       <div className="min-w-0">
-        <p className="mb-2 text-sm uppercase tracking-widest text-brand-rose">Leo&apos;s collection</p>
-        <h1 className="mb-5 break-words font-bold text-3xl md:text-4xl text-[#172453]">{p.name}</h1>
+        <p className="mb-2 text-sm uppercase tracking-widest text-brand-rose">House of Mulogoli collection</p>
+        <h1 className="mb-5 break-words font-bold text-3xl md:text-4xl text-[#304737]">{p.name}</h1>
         <p className="mb-6 text-2xl font-bold">
           {selected ? money(selected.priceCents, selected.currency) : "Coming soon"}
           {selectedVariant?.compare_at_price_cents && selected && selectedVariant.compare_at_price_cents > selected.priceCents ? <del className="ml-3 text-base font-normal text-muted-foreground">{money(selectedVariant.compare_at_price_cents,selected.currency)}</del> : null}
@@ -76,7 +76,7 @@ function ProductPage() {
             <VariantOptions variants={p.product_variants} selected={selectedVariant} photos={p.product_images} onSelect={value => { setId(value); setMessage(""); }} />
             <Button
               disabled={!selected || selected.stock <= 0}
-              className="min-h-12 w-full rounded-sm bg-[#172453] px-8 py-3 font-semibold text-white disabled:opacity-50"
+              className="min-h-12 w-full rounded-sm bg-[#304737] px-8 py-3 font-semibold text-white disabled:opacity-50"
               onClick={() => {
                 if (!selected || selected.stock <= 0) return;
                 const { stock: _s, ...line } = selected;
@@ -92,7 +92,7 @@ function ProductPage() {
         ) : (
           <p>Currently unavailable.</p>
         )}
-        <div className="mt-8 space-y-3"><details open className="border-y py-4"><summary className="cursor-pointer font-semibold">Description</summary><p className="mt-3 whitespace-pre-line text-sm leading-7 text-muted-foreground">{p.description || "Comfortable everyday styles for little adventures."}</p></details><details className="border-b py-4"><summary className="cursor-pointer font-semibold">Delivery</summary><p className="mt-3 text-sm">Available delivery options and costs are shown at checkout.</p></details>
+        <a className="mt-4 block underline" href="/help/size">Size guide</a><a className="mt-4 block bg-[#304737] p-3 text-center text-white" href="/custom-orders">Order on WhatsApp / personalize</a><div className="mt-8 space-y-3"><details open className="border-y py-4"><summary className="cursor-pointer font-semibold">Description</summary><p className="mt-3 whitespace-pre-line text-sm leading-7 text-muted-foreground">{p.description || "Premium heritage apparel celebrating Maragoli identity."}</p></details><details className="border-b py-4"><summary className="cursor-pointer font-semibold">Delivery</summary><p className="mt-3 text-sm">Confirm delivery costs and timing on WhatsApp.</p></details>
         {(p.material||p.care_instructions||(p.key_features??[]).length>0)&&<div className="mb-6 border-y py-4 text-sm"><p>{p.material}</p><p className="mt-2 text-muted-foreground">{p.care_instructions}</p><ul className="mt-3 list-inside list-disc">{(p.key_features??[]).filter(Boolean).map((feature,i)=><li key={i}>{feature}</li>)}</ul></div>}
         {Object.keys((p.specifications??{}) as object).length>0&&<dl className="mb-6 text-sm">{Object.entries((p.specifications??{}) as Record<string,string>).map(([key,value])=><div key={key} className="flex justify-between gap-3 border-b py-2"><dt>{key}</dt><dd>{value}</dd></div>)}</dl>}
         {(p.whats_in_box??[]).filter(Boolean).length>0&&<div className="mb-6 text-sm"><h2 className="font-semibold">What's in the box</h2><ul className="mt-2 list-inside list-disc">{(p.whats_in_box??[]).filter(Boolean).map((v,i)=><li key={i}>{v}</li>)}</ul></div>}

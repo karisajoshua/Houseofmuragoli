@@ -7,14 +7,14 @@ import { DynamicBanner, HeroBanners } from "@/components/home/HomeMarketing";
 import HomeArrivals from "@/components/home/HomeArrivals";
 
 type ShopSearch = { category?: string };
-const links: ShopSearch[] = [{ category: "men" }, { category: "women" }, { category: "unisex" }, { category: "accessories" }];
+const links: ShopSearch[] = [{"category":"avakizungu"},{"category":"avakirima"},{"category":"avamavi"},{"category":"avasaali"}];
 function Img({ value, eager = false, mobile = "", alt = "" }: { value: string; eager?: boolean; mobile?: string; alt?: string }) {
   const url = useImageUrl(value);
   const mobileUrl = useImageUrl(mobile);
   return url ? <picture>{mobileUrl && <source media="(max-width: 767px)" srcSet={mobileUrl} />}<img src={url} alt={alt} loading={eager ? "eager" : "lazy"} /></picture> : null;
 }
 export const Route = createFileRoute("/")({
-  head: () => ({ meta: [{ title: "House of Mulagoli | Wear Your Roots" }, { name: "description", content: "A heritage inherited. An identity celebrated. Discover apparel inspired by Maragoli." }] }),
+  head: () => ({ meta: [{ title: "House of Mulogoli | Wear Your Roots" }, { name: "description", content: "A heritage inherited. An identity celebrated. Discover apparel inspired by Maragoli." }] }),
   loader: async () => ({ content: await loadHomeContent() }), component: Home,
 });
 function SectionTitle({ eyebrow, children }: { eyebrow: string; children: ReactNode }) {
@@ -41,6 +41,7 @@ function Home() {
     features: c.storefront.features_visible && <section className="hom-features hom-container">{features.map((feature, i) => <article key={i}><div className="hom-feature-photo"><Img value={feature.image} /></div><div><h2>{feature.title}</h2><p>{feature.text}</p><Link to="/shop" search={feature.search} className="hom-button">{feature.button || "Explore collection"}<ArrowRight size={17} /></Link></div></article>)}</section>,
     marketing_banners: <><DynamicBanner placement="featured_products_banner" /><DynamicBanner placement="flash_sale_banner" /><DynamicBanner placement="homepage_secondary" /></>,
     benefits: c.storefront.benefits_visible && <section className="hom-benefits"><div className="hom-container">{c.benefits.items.map((benefit, i) => { const Icon = [Truck, ShieldCheck, Gem][i % 3]!; return <div key={i}><Icon size={34} strokeWidth={1.3} /><div><h3>{benefit.title}</h3><p>{benefit.text}</p></div></div>; })}</div></section>,
+    custom_orders: <section className="hom-copy-section hom-container"><h2>Your clan, your colour, your home town.</h2><p>We print what you want. Save 5% when you order three or more tees.</p><a href="/custom-orders" className="hom-button">Customize your tee</a></section>,
     community: c.storefront.community_visible && <section className="hom-heritage"><div className="hom-heritage-photo"><Img value={c.adventure.image} alt="Green rolling hills of Maragoli at sunset" /></div><div className="hom-heritage-copy"><p className="hom-eyebrow">Where it all began</p><h2>{c.storefront.community_title}</h2><p>{c.storefront.community_text}</p><a href={safeLink(c.layout.community_destination)}>{c.storefront.community_button.trim() || "Discover our heritage"}<ArrowRight size={18} /></a></div></section>,
     brand_copy: c.storefront.brand_copy_visible && <section className="hom-copy-section hom-container"><h2>{c.storefront.brand_title}</h2><p>{c.storefront.brand_text}</p>{expanded && <p>{c.storefront.brand_more}</p>}<button aria-expanded={expanded} onClick={() => setExpanded(v => !v)}>{expanded ? "Read less" : "Read more"}</button></section>,
   };
