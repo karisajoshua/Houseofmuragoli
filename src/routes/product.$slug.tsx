@@ -55,7 +55,7 @@ function ProductPage() {
   const [quantity,setQuantity]=useState(1);
   const [message, setMessage] = useState("");
   const [related,setRelated]=useState<CardProduct[]>([]);
-  useEffect(()=>{let live=true;setId(defaultPurchasableVariant(p.product_variants)?.id||"");setMessage("");if(!supabase)return;void supabase.from("products").select(productCardSelect).eq("status","active").neq("id",p.id).limit(4).then(({data})=>{if(live)setRelated(data??[])});return()=>{live=false}},[p.id]);
+  useEffect(()=>{let live=true;setId(defaultPurchasableVariant(p.product_variants)?.id||"");setMessage("");setQuantity(1);setPersonalization("");if(!supabase)return;void supabase.from("products").select(productCardSelect).eq("status","active").neq("id",p.id).limit(4).then(({data})=>{if(live)setRelated(data??[])});return()=>{live=false}},[p.id]);
   const selectedVariant = p.product_variants.find(v=>v.id===id && v.active) ?? defaultPurchasableVariant(p.product_variants);
   const selected = variants.find(v => v.variantId === selectedVariant?.id);
   const photos = variantGallery(p.product_images, p.product_variants.filter(v=>v.active), selectedVariant);
@@ -75,7 +75,7 @@ function ProductPage() {
         </p>
         {variants.length ? (
           <div className="space-y-4">
-            <VariantOptions variants={p.product_variants} selected={selectedVariant} photos={p.product_images} onSelect={value => { setId(value); setMessage(""); }} />
+            <VariantOptions variants={p.product_variants} selected={selectedVariant} photos={p.product_images} onSelect={value => { setId(value); setQuantity(1); setMessage(""); }} />
             <label className="block">Custom name, subclan or home town (optional)<textarea maxLength={300} value={personalization} onChange={e=>setPersonalization(e.target.value)} className="mt-2 block w-full border p-3"/></label>
             <label className="block">Quantity<input type="number" min={1} max={Math.max(1,Math.min(99,selected?.stock??1))} value={quantity} onChange={e=>setQuantity(Math.max(1,Math.min(99,selected?.stock??1,Math.floor(Number(e.target.value)||1))))} className="ml-3 w-20 border p-2"/></label>
             <Button
