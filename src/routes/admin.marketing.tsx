@@ -10,11 +10,12 @@ import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
 import { Textarea } from "@/components/ui/textarea";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { supabase } from "@/integrations/supabase/client";
+import { supabase as client } from "@/integrations/supabase/client";
 import { useIsAdmin } from "@/hooks/useAuth";
 import { DYNAMIC_PLACEMENTS, PROMO_PLACEMENTS, isLive, type DynamicPlacement, type PromoPlacement } from "@/lib/marketing";
 import type { Tables } from "@/integrations/supabase/types";
 
+function db(){if(!client)throw new Error("Store database is not connected");return client;}
 export const Route = createFileRoute("/admin/marketing")({ head: adminHead("Marketing"), component: MarketingAdmin });
 
 const select = "flex h-9 w-full rounded-md border border-input bg-background px-3 text-sm";
@@ -25,7 +26,7 @@ async function uploadAsset(file: File) {
   if (!/^image\/(jpeg|png|webp)$/.test(file.type)) throw new Error("Use a JPG, PNG or WebP image.");
   if (file.size > 5 * 1024 * 1024) throw new Error("Image must be 5 MB or smaller.");
   const path = `${crypto.randomUUID()}.${file.name.split(".").pop()?.toLowerCase() || "jpg"}`;
-  const { error } = await supabase.storage.from("marketing-assets").upload(path, file, { contentType: file.type });
+  const { error } = await db().storage.from("marketing-assets").upload(path, file, { contentType: file.type });
   if (error) throw new Error(error.message);
   return path;
 }
@@ -66,7 +67,7 @@ function BannerManager({ table }: { table: BannerTable }) {
   const [rows, setRows] = useState<Banner[]>([]);
   const [form, setForm] = useState<Partial<Banner> | null>(null);
   const refresh = async () => {
-    const { data, error } = await supabase.from(table).select("*").order("display_order");
+    const { data, error } = await db().from(table).select("*").order("display_order");
     if (error) toast.error(error.message); else setRows((data ?? []) as Banner[]);
   };
   useEffect(() => { void refresh(); }, []);
@@ -78,24 +79,24 @@ function BannerManager({ table }: { table: BannerTable }) {
     if (form.starts_at && form.ends_at && form.ends_at <= form.starts_at) return void toast.error("End date must be after start date");
     const { id, created_at: _c, ...payload } = form as Banner;
     const { error } = id
-      ? await supabase.from(table).update(payload as never).eq("id", id)
-      : await supabase.from(table).insert({ ...payload, display_order: rows.length } as never);
+      ? await db().from(table).update(payload as never).eq("id", id)
+      : await db().from(table).insert({ ...payload, display_order: rows.length } as never);
     if (error) return void toast.error(error.message);
     toast.success("Banner saved"); setForm(null); await refresh();
   }
   async function remove(id: string) {
     if (!confirm("Delete this banner?")) return;
-    const { error } = await supabase.from(table).delete().eq("id", id);
+    const { error } = await db().from(table).delete().eq("id", id);
     if (error) toast.error(error.message); else await refresh();
   }
   async function move(i: number, dir: -1 | 1) {
     const a = rows[i], b = rows[i + dir]; if (!a || !b) return;
-    await supabase.from(table).update({ display_order: b.display_order } as never).eq("id", a.id);
-    await supabase.from(table).update({ display_order: a.display_order } as never).eq("id", b.id);
+    await db().from(table).update({ display_order: b.display_order } as never).eq("id", a.id);
+    await db().from(table).update({ display_order: a.display_order } as never).eq("id", b.id);
     await refresh();
   }
   async function toggle(r: Banner) {
-    const { error } = await supabase.from(table).update({ is_active: !r.is_active } as never).eq("id", r.id);
+    const { error } = await db().from(table).update({ is_active: !r.is_active } as never).eq("id", r.id);
     if (error) toast.error(error.message); else await refresh();
   }
   const dims = dynamic ? DYNAMIC_PLACEMENTS[(form?.placement ?? "homepage_full_width") as DynamicPlacement] : { w: 1920, h: 600 };
@@ -166,8 +167,8 @@ function PromotionManager() {
   const [form, setForm] = useState<Partial<Promo> | null>(null);
   const refresh = async () => {
     const [{ data, error }, { data: p }] = await Promise.all([
-      supabase.from("promotions").select("*").order("placement").order("display_order"),
-      supabase.from("products").select("id,name,slug").eq("status", "active").order("name"),
+      db().from("promotions").select("*").order("placement").order("display_order"),
+      db().from("products").select("id,name,slug").eq("status", "active").order("name"),
     ]);
     if (error) toast.error(error.message); else setRows(data ?? []);
     setProducts(p ?? []);
@@ -181,16 +182,16 @@ function PromotionManager() {
     if (!link.startsWith("/") || link.startsWith("//")) return void toast.error("Link must start with /");
     const { id, created_at: _c, ...payload } = { ...form, link_url: link } as Promo;
     const peers = rows.filter((r) => r.placement === payload.placement).length;
-    const { error } = id ? await supabase.from("promotions").update(payload).eq("id", id) : await supabase.from("promotions").insert({ ...payload, display_order: peers });
+    const { error } = id ? await db().from("promotions").update(payload).eq("id", id) : await db().from("promotions").insert({ ...payload, display_order: peers });
     if (error) return void toast.error(error.message);
     toast.success("Promotion saved"); setForm(null); await refresh();
   }
   async function remove(id: string) {
     if (!confirm("Delete this promotion?")) return;
-    const { error } = await supabase.from("promotions").delete().eq("id", id);
+    const { error } = await db().from("promotions").delete().eq("id", id);
     if (error) toast.error(error.message); else await refresh();
   }
-  async function toggle(r: Promo) { await supabase.from("promotions").update({ is_active: !r.is_active }).eq("id", r.id); await refresh(); }
+  async function toggle(r: Promo) { await db().from("promotions").update({ is_active: !r.is_active }).eq("id", r.id); await refresh(); }
   const meta = PROMO_PLACEMENTS[(form?.placement ?? "featured_brands") as PromoPlacement];
   return (
     <div className="space-y-6">

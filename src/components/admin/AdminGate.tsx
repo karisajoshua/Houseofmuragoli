@@ -9,6 +9,8 @@ import {
 } from "@/components/ui/sidebar";
 
 const items = [
+ {title:'Products',url:'/admin/products',icon:Boxes},
+ {title:'Reviews',url:'/admin/reviews',icon:ShoppingBag},
   {title:'Houses & subclans',url:'/admin/categories',icon:FolderTree},
   {title:'Website CMS',url:'/admin/content',icon:PanelsTopLeft},
   {title:'Media library',url:'/admin/media',icon:Image},
