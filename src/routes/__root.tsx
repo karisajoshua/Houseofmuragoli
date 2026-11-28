@@ -1,6 +1,7 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import {
   Outlet,
+  useRouterState,
   Link,
   createRootRouteWithContext,
   useRouter,
@@ -128,6 +129,7 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  const adminPage=useRouterState({select:s=>s.location.pathname.startsWith('/admin')});
 
   return (
     <QueryClientProvider client={queryClient}>
@@ -141,7 +143,7 @@ function RootComponent() {
           <CartDrawer />
           <MobileTabBar />
           <Toaster />
-          <HeritageWhatsApp />
+          {!adminPage&&<HeritageWhatsApp />}
         </div>
       </CartProvider>
     </QueryClientProvider>
