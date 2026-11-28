@@ -1,0 +1,2 @@
+# Customer account setup
+Use only the independent House of Mulogoli Supabase project. Enable email/password authentication and email confirmation. Set the production Site URL and allow the exact deployed origin /account and /account?recovery=1 redirect URLs. Configure production SMTP. Test registration, confirmation, login, reset, logout and expired links. Order history is not connected; manual WhatsApp orders are not database records. Do not expose service-role keys.
