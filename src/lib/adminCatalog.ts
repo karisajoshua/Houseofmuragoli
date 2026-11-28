@@ -1,3 +1,4 @@
+export const slugify = (value: string) => value.toLowerCase().trim().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 export function paidTotals(orders: { currency: string; total_cents: number; payment_status: string; status: string }[]) {
   return orders.filter((o) => o.payment_status === "paid" && o.status !== "cancelled" && o.status !== "refunded").reduce<Record<string, { cents: number; orders: number }>>((totals, o) => {
     const prior = totals[o.currency] ?? { cents: 0, orders: 0 };

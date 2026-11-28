@@ -1,7 +1,7 @@
 import { Link, useRouterState } from "@tanstack/react-router";
 import type { ReactNode } from "react";
 import { useIsAdmin } from "@/hooks/useAuth";
-import { LayoutDashboard, Boxes, ShoppingBag, Users, Store, ArrowLeft } from "lucide-react";
+import { FolderTree, PanelsTopLeft, Image, Megaphone, LayoutDashboard, Boxes, ShoppingBag, Users, Store, ArrowLeft } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
   Sidebar, SidebarContent, SidebarFooter, SidebarGroup, SidebarGroupContent, SidebarHeader, SidebarMenu,
@@ -9,6 +9,10 @@ import {
 } from "@/components/ui/sidebar";
 
 const items = [
+  {title:'Houses & subclans',url:'/admin/categories',icon:FolderTree},
+  {title:'Website CMS',url:'/admin/content',icon:PanelsTopLeft},
+  {title:'Media library',url:'/admin/media',icon:Image},
+  {title:'Marketing',url:'/admin/marketing',icon:Megaphone},
   { title: "Overview", url: "/admin", icon: LayoutDashboard },
   { title: "Inventory", url: "/admin/inventory", icon: Boxes },
   { title: "Orders", url: "/admin/orders", icon: ShoppingBag },
