@@ -25,8 +25,7 @@ export default function Header(){
  useEffect(()=>{if(!supabase)return;void supabase.from("categories").select("id,name,slug,parent_id").order("name").then(({data})=>setCats(data??[]));},[]);
  useEffect(()=>{setOpen(null);setMobile(false);setSearchOpen(false)},[pathname]);
  useEffect(()=>{const handler=(e:KeyboardEvent)=>{if(e.key==="Escape"&&(open||mobile||searchOpen)){setOpen(null);setMobile(false);setSearchOpen(false);trigger.current?.focus()}};window.addEventListener("keydown",handler);return()=>window.removeEventListener("keydown",handler)},[open,mobile,searchOpen]);
- const roots=cats.filter(c=>!c.parent_id);
- const departments:Department[]=[{label:"New In"},...(roots.length ? roots.map(c=>({label:c.name,category:c.slug})) : [{label:"Men",category:"men"},{label:"Women",category:"women"},{label:"Unisex",category:"unisex"},{label:"Collections"}]),...(roots.length ? [{label:"Sale",sale:true}] : [])];
+ const departments:Department[]=[{label:"Shop"},{"label":"Avakizungu","category":"avakizungu"},{"label":"Avakirima","category":"avakirima"},{"label":"Avamavi","category":"avamavi"},{"label":"Avasaali","category":"avasaali"}];
  const active=departments.find(d=>d.label===open);
  const parent=cats.find(c=>c.slug===active?.category);
  const children=parent?cats.filter(c=>c.parent_id===parent.id):[];
@@ -35,11 +34,11 @@ export default function Header(){
  const searchForm=<form onSubmit={submit} className="mx-auto flex w-full max-w-[1160px] items-center border border-[#b69755] bg-white px-4"><Search size={18} aria-hidden/><input aria-label="Search products" placeholder="Search the collection" value={q} onChange={e=>setQ(e.target.value)} className="min-h-11 min-w-0 flex-1 bg-transparent px-3 text-sm outline-none"/><button type="submit" className="min-h-11 px-2 text-sm font-semibold">Search</button></form>;
  if(pathname.startsWith("/admin"))return null;
  return <header className="hom-header">
- <div className="hom-topbar"><span className="hom-country"><Globe2 size={13}/> Kenya (KES)</span>{settings.announcement_visible&&settings.announcement&&<p>{settings.announcement}</p>}<div><a href="/account/orders">Track Order</a><a href="/account"><UserRound size={13}/> My Account</a></div></div>
+ <div className="hom-topbar"><span className="hom-country"><Globe2 size={13}/> Kenya (KES)</span>{settings.announcement_visible&&settings.announcement&&<p>{settings.announcement}</p>}<div><a href="https://wa.me/254708104701">Track Order</a><a href="/account"><UserRound size={13}/> My Account</a></div></div>
  <div className="hom-header-main">
  <div className="hom-mobile-actions"><button aria-label={mobile?"Close navigation":"Open navigation"} aria-controls="mobile-navigation" aria-expanded={mobile} onClick={e=>{trigger.current=e.currentTarget;setMobile(v=>!v);setOpen(null);setSearchOpen(false)}} className="hom-icon-button">{mobile?<X/>:<Menu/>}</button></div>
  <Brand onClick={close}/>
- <nav aria-label="Desktop departments" className="hom-desktop-nav">{departments.map(d=><button key={d.label} aria-expanded={open===d.label} aria-controls="department-menu" onClick={e=>{trigger.current=e.currentTarget;setOpen(v=>v===d.label?null:d.label)}}>{d.label}{d.label!=="New In"&&d.label!=="Unisex"&&<ChevronDown size={12}/>}</button>)}<Link to="/our-roots" onClick={close}>Our Heritage</Link><Link to="/about" onClick={close}>Our Story</Link>{admin&&<a href="/admin">Admin</a>}</nav>
+ <nav aria-label="Desktop departments" className="hom-desktop-nav">{departments.map(d=><button key={d.label} aria-expanded={open===d.label} aria-controls="department-menu" onClick={e=>{trigger.current=e.currentTarget;setOpen(v=>v===d.label?null:d.label)}}>{d.label}{d.label!=="New In"&&d.label!=="Unisex"&&<ChevronDown size={12}/>}</button>)}<Link to="/our-roots" onClick={close}>Our Roots</Link><Link to="/about" onClick={close}>About Us</Link><Link to="/custom-orders" onClick={close}>Custom Orders</Link>{admin&&<a href="/admin">Admin</a>}</nav>
  <div className="hom-header-actions"><button type="button" aria-label={searchOpen?"Close search":"Open search"} aria-controls="store-search" aria-expanded={searchOpen} onClick={e=>{trigger.current=e.currentTarget;setSearchOpen(v=>!v);setMobile(false);setOpen(null)}} className="hom-icon-button"><Search size={23}/></button><a href="/account" aria-label="Account" className="hom-icon-button hom-account-icon"><UserRound size={22}/></a><button type="button" onClick={()=>{close();setDrawerOpen(true)}} aria-label={`Shopping bag, ${count} items`} className="hom-icon-button hom-bag"><ShoppingBag size={22}/><span>{count}</span></button></div>
  </div>
  {searchOpen&&<div id="store-search" className="hom-search-panel">{searchForm}</div>}

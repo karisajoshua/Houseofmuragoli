@@ -10,7 +10,7 @@ export function cartWhatsappOrder(items: CartLine[]) {
     return `${item.quantity} × ${item.name}${variant ? ` (${variant})` : ""} — ${money(item.priceCents * item.quantity, item.currency)}`;
   });
   const message = [
-    "Hello House of Mulagoli, I would like to enquire about this order:",
+    "Hello House of Mulogoli, I would like to enquire about this order:",
     ...lines,
     ...[...totals].map(([currency, total]) => `Item subtotal: ${money(total, currency)}`),
     "Please confirm availability, any applicable discounts, delivery and the final total before payment.",

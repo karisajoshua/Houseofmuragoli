@@ -18,7 +18,7 @@ export default function MobileTabBar() {
       {tab("/search", "⌕", "Search", path.startsWith("/search"))}
       {tab("/cart", "♧", "Bag", path.startsWith("/cart") || path.startsWith("/checkout"),
         count > 0 ? <span className="leo-tab-badge">{count}</span> : null)}
-      {tab("/account", "♙", "Account", path.startsWith("/account"))}
+      {tab("/custom-orders", "✎", "Custom", path.startsWith("/custom-orders"))}
     </nav>
   );
 }
