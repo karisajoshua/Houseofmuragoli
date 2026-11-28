@@ -1,8 +1,5 @@
 import { useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
-import hero1 from "@/assets/kids_hero_1.jpg.asset.json";
-import hero2 from "@/assets/kids_hero_2.jpg.asset.json";
-import hero3 from "@/assets/kids_hero_3.jpg.asset.json";
 
 const u = (id: string, w = 320) => `https://images.unsplash.com/${id}?w=${w}&q=85`;
 
@@ -17,13 +14,13 @@ export const HOME_DEFAULTS = {
  privacy:{title:"Privacy policy",sections:[{heading:"Policy pending publication",text:"The complete privacy policy is awaiting merchant approval. Account and delivery details are used in the existing order workflow. This page is not a complete privacy notice."}]},
  terms:{title:"Terms & conditions",sections:[{heading:"Terms pending publication",text:"The complete store terms are awaiting merchant approval. Review your order details, delivery costs and payment arrangements before placing an order."}]}
 },
-  footer: { heading:"Little styles. Big adventures.", description:"Explore clothing and footwear for babies, children and teens.", button:"Explore the collection", instagram:"", facebook:"", tiktok:"", pinterest:"" },
-  layout: { section_order: ["tiles","circles","category_banner","intro","features","marketing_banners","benefits","community","brand_copy"], hero_destination:"/shop", intro_destination:"/shop", community_destination:"/shop" },
-  storefront: { announcement: "Little styles. Big adventures.", announcement_visible: true, tiles_visible: true, circles_visible: true, intro_visible: true, features_visible: true, benefits_visible: true, community_visible: true, brand_copy_visible: true, tiles_heading: "Discover our collections", intro_button: "Shop favourites", community_title: "Little moments, big adventures", community_text: "Discover styles for everyday family moments.", community_button: "Explore Leo’s", brand_title: "Children’s clothing and footwear", brand_text: "Explore Leo’s collection of clothing and footwear for little ones and growing kids.", brand_more: "Browse everyday outfits, baby essentials and shoes to find styles for your family’s next adventure." },
+  footer: { heading:"Become Part of the House.", description:"Discover our heritage, collections and the stories behind them.", button:"Get in touch", instagram:"", facebook:"", tiktok:"", pinterest:"" },
+  layout: { section_order: ["tiles","arrivals","category_banner","community","benefits","intro","circles","features","marketing_banners","brand_copy"], hero_destination:"/shop", intro_destination:"/shop", community_destination:"/our-roots" },
+  storefront: { announcement: "FROM MARAGOLI TO THE WORLD", announcement_visible: true, tiles_visible: true, circles_visible: false, intro_visible: false, features_visible: false, benefits_visible: true, community_visible: true, brand_copy_visible: false, tiles_heading: "Find Your Expression", intro_button: "Shop favourites", community_title: "We Are Our Roots.", community_text: "From the hills of Maragoli to every corner of the world. House of Mulagoli is a celebration of who we are, where we come from and the legacy we carry forward.", community_button: "Discover our heritage", brand_title: "Children’s clothing and footwear", brand_text: "Explore Leo’s collection of clothing and footwear for little ones and growing kids.", brand_more: "Browse everyday outfits, baby essentials and shoes to find styles for your family’s next adventure." },
   hero: {
-    eyebrow: "NEW SEASON COLLECTION", title: "Little Styles.", title_accent: "Big Adventures.",
-    description: "Premium clothing and footwear for children ages 0–14. Designed for everyday moments and life’s biggest adventures.",
-    button: "Shop New Arrivals", mobile_images: ["","",""], images: [hero1.url, hero2.url, hero3.url],
+    eyebrow: "THE HERITAGE COLLECTION", title: "Wear Your", title_accent: "Roots.",
+    description: "A heritage inherited. An identity celebrated. Apparel for the Maragoli, by the Maragoli.",
+    button: "Explore the collection", mobile_images: ["","",""], images: ["/images/hero/heritage-hero.webp"],
     perks: [
       { title: "Fast Shipping", text: "Canada & USA" },
       { title: "Secure Payments", text: "Powered by Stripe*" },
@@ -31,12 +28,10 @@ export const HOME_DEFAULTS = {
     ],
   },
   categories: { items: [
-    { name: "Baby", detail: "0 – 2 Years", image: u("photo-1515488042361-ee00e0ddd4e4") },
-    { name: "Girls", detail: "2 – 14 Years", image: u("photo-1503919005314-30d93d07d823") },
-    { name: "Boys", detail: "2 – 14 Years", image: u("photo-1503454537195-1dcabb73ffb9") },
-    { name: "Footwear", detail: "All Ages", image: u("photo-1542291026-7eec264c27ff") },
-    { name: "New Arrivals", detail: "Latest Styles", image: u("photo-1483985988355-763728e1935b") },
-    { name: "Sale", detail: "Great Deals", image: "" },
+    { name: "Men", detail: "Explore Collection", image: "/images/categories/men.webp" },
+    { name: "Women", detail: "Explore Collection", image: "/images/categories/women.webp" },
+    { name: "Unisex", detail: "Explore Collection", image: "/images/categories/unisex.webp" },
+    { name: "Accessories", detail: "Explore Collection", image: "/images/products/house-cap.webp" },
   ] },
   promos: { items: [
     { kicker: "Everyday favourites", title: "Kids' Clothing", text: "Everyday styles they'll love", button: "Shop Clothing →", image: "" },
@@ -55,12 +50,11 @@ export const HOME_DEFAULTS = {
     { title: "Boys Collection", text: "Everyday comfort for every adventure.", button: "Shop Boys →", image: u("photo-1503454537195-1dcabb73ffb9", 1000) },
   ] },
   featured: { heading: "Featured Products", empty_title: "Our first collection is coming soon", empty_text: "Beautiful everyday styles for little adventures." },
-  adventure: { title: "Made for Every Adventure", text: "Quality, comfort and style for every season.", button: "Explore the Collection →", image: u("photo-1471286174890-9c112ffca5b4", 1600) },
+  adventure: { title: "Made for Every Adventure", text: "Quality, comfort and style for every season.", button: "Explore the Collection →", image: "/images/heritage/maragoli-hills.webp" },
   benefits: { items: [
-    { title: "Premium Quality", text: "Carefully selected materials" },
-    { title: "Across Canada & USA", text: "Reliable delivery options" },
-    { title: "Secure Checkout", text: "Coming soon" },
-    { title: "A Happier Childhood", text: "Through great style" },
+    { title: "Delivery enquiries", text: "To the Maragoli and beyond" },
+    { title: "Personal service", text: "Order directly on WhatsApp" },
+    { title: "Premium quality", text: "Heritage, crafted to wear" },
   ] },
 };
 export type HomeContent = typeof HOME_DEFAULTS;
