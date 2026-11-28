@@ -51,6 +51,7 @@ function ProductPage() {
     .map((v) => ({ variantId: v.id, productId: p.id, slug: p.slug, name: p.name, size: v.size, color: v.color, currency: v.currency, priceCents: v.price_cents, stock: v.stock_quantity }));
   const { add } = useCart();
   const [id, setId] = useState(defaultPurchasableVariant(p.product_variants)?.id || "");
+  const [personalization,setPersonalization]=useState("");
   const [quantity,setQuantity]=useState(1);
   const [message, setMessage] = useState("");
   const [related,setRelated]=useState<CardProduct[]>([]);
@@ -75,6 +76,7 @@ function ProductPage() {
         {variants.length ? (
           <div className="space-y-4">
             <VariantOptions variants={p.product_variants} selected={selectedVariant} photos={p.product_images} onSelect={value => { setId(value); setMessage(""); }} />
+            <label className="block">Custom name, subclan or home town (optional)<textarea maxLength={300} value={personalization} onChange={e=>setPersonalization(e.target.value)} className="mt-2 block w-full border p-3"/></label>
             <label className="block">Quantity<input type="number" min={1} max={Math.max(1,Math.min(99,selected?.stock??1))} value={quantity} onChange={e=>setQuantity(Math.max(1,Math.min(99,selected?.stock??1,Math.floor(Number(e.target.value)||1))))} className="ml-3 w-20 border p-2"/></label>
             <Button
               disabled={!selected || selected.stock <= 0}
@@ -82,7 +84,7 @@ function ProductPage() {
               onClick={() => {
                 if (!selected || selected.stock <= 0) return;
                 const { stock: _s, ...line } = selected;
-                add({ ...line, quantity: Math.min(quantity,selected.stock,99) });
+                add({ ...line, personalization:personalization.trim(), quantity: Math.min(quantity,selected.stock,99) });
                 setMessage(p.name + " added to bag");
               }}
             >

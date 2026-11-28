@@ -8,7 +8,7 @@ export function cartWhatsappOrder(items: CartLine[]) {
   const lines = items.map(item => {
     totals.set(item.currency, (totals.get(item.currency) ?? 0) + item.priceCents * item.quantity);
     const variant = [item.color, item.size].filter(Boolean).join(" / ");
-    return `${item.quantity} × ${item.name}${variant ? ` (${variant})` : ""} — ${money(item.priceCents * item.quantity, item.currency)}`;
+    return `${item.quantity} × ${item.name}${variant ? ` (${variant})` : ""}${item.personalization?` [Personalization: ${item.personalization}]`:""} — ${money(item.priceCents * item.quantity, item.currency)}`;
   });
   const discount=cartDiscount(items);
   const message = [

@@ -1,17 +1,8 @@
 import {sanitizeCart} from "@/lib/cartStorage";
 import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
 
-export type CartLine = {
-  variantId: string;
-  productId: string;
-  slug: string;
-  name: string;
-  size: string | null;
-  color: string | null;
-  priceCents: number;
-  currency: string;
-  quantity: number;
-};
+import {cartLineKey,type CartLine} from "@/lib/cartTypes";
+export type {CartLine} from "@/lib/cartTypes";
 type CartApi = {
   items: CartLine[];
   drawerOpen: boolean;
@@ -48,16 +39,16 @@ export function CartProvider({ children }: { children: ReactNode }) {
       items, drawerOpen, setDrawerOpen,
       add: (line) => { setDrawerOpen(true);
         setItems((old) => {
-          const found = old.find((x) => x.variantId === line.variantId);
+          const found = old.find((x) => cartLineKey(x) === cartLineKey(line));
           return found
             ? old.map((x) =>
-                x.variantId === line.variantId ? { ...x, quantity: clamp(x.quantity + line.quantity) } : x,
+                cartLineKey(x) === cartLineKey(line) ? { ...x, quantity: clamp(x.quantity + line.quantity) } : x,
               )
             : [...old, { ...line, quantity: clamp(line.quantity) }];
         }); },
-      remove: (id) => setItems((old) => old.filter((x) => x.variantId !== id)),
+      remove: (id) => setItems((old) => old.filter((x) => cartLineKey(x) !== id && x.variantId !== id)),
       setQuantity: (id, q) =>
-        setItems((old) => old.map((x) => (x.variantId === id ? { ...x, quantity: clamp(q) } : x))),
+        setItems((old) => old.map((x) => ((cartLineKey(x) === id || x.variantId === id) ? { ...x, quantity: clamp(q) } : x))),
       clear: () => setItems([]),
       count: items.reduce((n, x) => n + x.quantity, 0),
       subtotal: items.reduce((n, x) => n + x.priceCents * x.quantity, 0),

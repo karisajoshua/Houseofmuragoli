@@ -1,4 +1,4 @@
-import type {CartLine} from "./cartTypes";
+import {cartLineKey,type CartLine} from "./cartTypes";
 
 /** Treat saved browser data as untrusted; preserve well-formed existing bags. */
 export function sanitizeCart(saved: unknown): CartLine[] {
@@ -11,8 +11,9 @@ export function sanitizeCart(saved: unknown): CartLine[] {
     if(![size,color].every(x=>x===null||typeof x==="string"))continue;
     if(typeof currency!=="string"||!/^[A-Z]{3}$/.test(currency))continue;
     if(!Number.isSafeInteger(priceCents)||priceCents<0||!Number.isSafeInteger(quantity)||quantity<1)continue;
-    const existing=lines.get(variantId);
-    lines.set(variantId,{variantId,productId,slug,name,size,color,priceCents,currency,quantity:Math.min(99,quantity+(existing?.quantity??0))});
+    const personalization=typeof item.personalization==="string"?item.personalization.trim().slice(0,300):"";
+    const key=cartLineKey({...item,personalization}); const existing=lines.get(key);
+    lines.set(key,{variantId,productId,slug,name,size,color,priceCents,currency,...(personalization?{personalization}:{}),quantity:Math.min(99,quantity+(existing?.quantity??0))});
   }
   return [...lines.values()];
 }
