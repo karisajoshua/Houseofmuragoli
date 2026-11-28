@@ -2,7 +2,7 @@ export type VariantPrice = { price_cents: number; currency: string; active: bool
 export type ImageRef = { storage_path: string; sort_order: number };
 export type GalleryPhoto = ImageRef & { id: string; variant_id?: string | null };
 type GalleryVariant = { id: string; color: string | null; image_id: string | null };
-// Barakaz: same-colour variant photos first, then shared photos, then all as fallback.
+// Heritage storefront: same-colour variant photos first, then shared photos, then all as fallback.
 export function variantGallery<T extends GalleryPhoto>(photos: T[], variants: GalleryVariant[], selected: GalleryVariant | undefined): T[] {
   const ordered = [...photos].sort((a,b) => a.sort_order-b.sort_order);
   const matching = variants.filter(v => selected?.color ? v.color === selected.color : v.id === selected?.id);
